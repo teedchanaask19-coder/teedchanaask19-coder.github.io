@@ -1,4 +1,23 @@
-/* Dark Mode Theme Variables */
+
+/* =========================================
+   1. LIGHT MODE THEME
+========================================= */
+
+:root {
+  --navy: #1a0b2e;
+  --champagne: #d4af37;
+  --ivory: #fffdf7;
+  --card-bg: #ffffff;
+  --text-dark: #241b2f;
+  --text-muted: #716a78;
+  --border-color: #e8dfd0;
+}
+
+
+/* =========================================
+   2. DARK MODE THEME
+========================================= */
+
 [data-theme="dark"] {
   --navy: #1a0b2e;
   --champagne: #FFD700;
@@ -14,7 +33,100 @@
   border-color: var(--border-color);
 }
 
-/* Toggle Switch Styles */
+
+/* =========================================
+   3. GENERAL FONT STYLING
+========================================= */
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--ivory);
+  color: var(--text-dark);
+  line-height: 1.8;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+/* =========================================
+   4. HEADING FONT STYLING
+========================================= */
+
+h1,
+h2,
+h3,
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] .section-title {
+  color: var(--champagne);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   5. BODY TEXT AND LINKS
+========================================= */
+
+p,
+li,
+a,
+button,
+input,
+textarea {
+  font-family: 'DM Sans', sans-serif;
+}
+
+p {
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+a {
+  transition: color 0.3s ease;
+}
+
+
+/* =========================================
+   6. CARD AND DESCRIPTION TRANSITIONS
+========================================= */
+
+.card,
+.description-box,
+section {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+/* =========================================
+   7. THEME TOGGLE SWITCH
+========================================= */
+
 .theme-switch-wrapper {
   margin-top: 20px;
   display: flex;
@@ -64,11 +176,29 @@
   border-radius: 50%;
 }
 
-input:checked + .slider {
+.switch input:checked + .slider {
   background-color: var(--champagne);
 }
 
-input:checked + .slider:before {
+.switch input:checked + .slider:before {
   transform: translateX(24px);
   background-color: var(--navy);
+}
+
+.switch input:focus-visible + .slider {
+  outline: 3px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   8. WELCOME PROFILE PHOTO
+========================================= */
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: inherit;
 }
