@@ -1,592 +1,1364 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEEDCHANAA|SCST1133</title>
-<!-- Import Lora font from Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+
+<title>Teedchanaa Sugumaran | Academic Portfolio</title>
+<meta name="description" content="Explore the academic journey, projects, learning experiences and professional development of Teedchanaa Sugumaran, a Computer Science student.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-/* Color Themes: Default Navy/Champagne & Dark Mode (Dark Purple & Gold) */
 :root {
-    --navy: #0B2545;
-    --champagne: #F4D1AE;
-    --champagne-light: #FDF8F2;
-    --card-bg: #ffffff;
-    --text-main: #555555;
-    --footer-bg: #ffffff;
-    --footer-text: #555555;
-    --border-color: #e6d5c3;
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-alt: #efeee9;
+    --text: #282b32;
+    --muted: #777a82;
+    --primary: #243b53;
+    --accent: #b68c62;
+    --border: #e7e3dc;
+    --shadow: 0 10px 35px rgba(30, 40, 55, 0.06);
+    --nav-bg: rgba(247,246,242,0.94);
 }
 
 [data-theme="dark"] {
-    --navy: #1a0b2e;
-    --champagne: #FFD700;
-    --champagne-light: #12071f;
-    --card-bg: #221238;
-    --text-main: #FFD700;
-    --footer-bg: #1a0b2e;
-    --footer-text: #FFD700;
-    --border-color: #3b225c;
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
+    --text: #f2f0eb;
+    --muted: #b2b7c1;
+    --primary: #d7b58b;
+    --accent: #d7b58b;
+    --border: #354050;
+    --shadow: 0 10px 35px rgba(0,0,0,0.18);
+    --nav-bg: rgba(21,26,35,0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    background-color: var(--champagne-light);
-    font-family: 'Lora', serif;
-    transition: background-color 0.4s ease, color 0.4s ease;
-    animation: pageFloat 6s ease-in-out infinite;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
 }
 
-/* Welcome Section */
-.welcome {
-    background-color: var(--navy);
-    color: #ffffff;
-    padding: 40px 30px;
-    border-radius: 0 0 24px 24px;
-    margin-bottom: 30px;
-    position: relative;
-    overflow: hidden;
-    transition: background-color 0.4s ease;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-.welcome-container {
-    max-width: 1100px;
-    margin: 0 auto;
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    margin-bottom: 42px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: .75rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 650px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 40px;
+    gap: 26px;
+    list-style: none;
 }
 
-.header-content {
-    flex: 1;
-    text-align: left;
+.nav-links a {
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 600;
+    transition: color .2s;
 }
 
-.welcome h1 {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    color: var(--champagne);
-    margin-bottom: 8px;
+.nav-links a:hover {
+    color: var(--accent);
 }
 
-.welcome h2 {
-    font-size: 1.1rem;
-    color: #ffffff;
-    font-weight: normal;
-    margin-bottom: 15px;
-}
-
-.welcome p, .welcome .footer-note {
-    color: var(--champagne);
-    line-height: 1.5;
-    font-size: 0.95rem;
-}
-
-/* Portrait Container (Arch Shape - Wider and Longer) */
-.portrait-container {
-    width: 210px;
-    height: 290px;
-    background-color: var(--navy);
-    border-radius: 105px 105px 0 0;
-    border: 3px solid var(--champagne);
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    transition: border-color 0.4s ease;
-}
-
-.portrait-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Dark Mode Toggle Switch Styling */
-.theme-switch-wrapper {
-    margin-top: 20px;
+.nav-actions {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--champagne);
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 50px;
-    height: 26px;
-}
-
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.slider {
-    position: absolute;
+.theme-btn, .menu-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 13px;
+    border-radius: 8px;
     cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(244, 209, 174, 0.2);
-    border: 1px solid var(--champagne);
-    transition: 0.3s;
-    border-radius: 26px;
+    font-family: inherit;
 }
 
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 18px;
-    width: 18px;
-    left: 3px;
-    bottom: 3px;
-    background-color: var(--champagne);
-    transition: 0.3s;
-    border-radius: 50%;
+.menu-btn {
+    display: none;
 }
 
-input:checked + .slider {
-    background-color: var(--champagne);
+/* HERO */
+
+.hero {
+    padding: 95px 0 105px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
 }
 
-input:checked + .slider:before {
-    transform: translateX(24px);
-    background-color: var(--navy);
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    align-items: center;
+    gap: 70px;
 }
 
-/* About Me Section */
-.about-section {
-    padding: 40px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
+.hero-label {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--accent);
+    font-size: .75rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 25px;
 }
 
-.about-section .section-title {
-    text-align: center;
-    color: var(--navy);
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.7rem, 6vw, 4.6rem);
+    line-height: 1.13;
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 600px;
+    font-size: 1.02rem;
     margin-bottom: 30px;
-    font-size: 2.2rem;
-    transition: color 0.4s ease;
 }
 
-[data-theme="dark"] .about-section .section-title,
-[data-theme="dark"] .journey-section .section-title {
-    color: var(--champagne);
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
 }
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: .87rem;
+    font-weight: 700;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+[data-theme="dark"] .btn-primary {
+    color: #151a23;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.profile-frame {
+    width: 275px;
+    height: 355px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 150px 150px 18px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.profile-caption {
+    position: absolute;
+    bottom: 20px;
+    color: var(--muted);
+    font-size: .72rem;
+    letter-spacing: 2px;
+}
+
+/* ABOUT */
 
 .about-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 30px;
 }
 
-.about-card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(11, 37, 69, 0.08);
-    overflow: hidden;
-    border-top: 4px solid var(--navy);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease, border-color 0.4s ease;
+.about-card, .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 30px;
+    box-shadow: var(--shadow);
 }
 
-.about-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 24px rgba(11, 37, 69, 0.12);
+.about-card h3, .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    font-size: 1.45rem;
+    margin-bottom: 15px;
 }
 
-.about-card-header {
-    background-color: var(--navy);
-    color: var(--champagne);
-    padding: 20px;
-    transition: background-color 0.4s ease, color 0.4s ease;
+.about-card p {
+    color: var(--muted);
+    font-size: .94rem;
 }
 
-.about-card-header .num {
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    opacity: 0.8;
+.info-list {
+    display: grid;
+    gap: 19px;
+}
+
+.info-item {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+}
+
+.info-item:last-child {
+    border: 0;
+    padding: 0;
+}
+
+.info-item strong {
     display: block;
-    margin-bottom: 5px;
+    font-size: .83rem;
+    color: var(--primary);
+    margin-bottom: 4px;
 }
 
-.about-card-header h3 {
-    margin: 0;
-    font-size: 1.25rem;
+.info-item span {
+    color: var(--muted);
+    font-size: .9rem;
 }
 
-.about-card-body {
-    padding: 20px;
-    flex-grow: 1;
+/* EDUCATION AND SKILLS */
+
+.education-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 30px;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
+    gap: 25px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
 }
 
-.description-box {
-    background: var(--card-bg);
-    border: 2px dashed var(--border-color);
-    padding: 15px;
-    border-radius: 8px;
-    color: var(--text-main);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+.education-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    background: var(--surface-alt);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
 }
 
-/* Journey / Artifact Section */
-.journey-section {
-    padding: 40px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
+.education-card h3 {
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
 }
 
-.journey-section .section-title {
-    text-align: center;
-    color: var(--navy);
-    margin-bottom: 30px;
-    font-size: 2.2rem;
-    transition: color 0.4s ease;
+.education-card p {
+    color: var(--muted);
+    font-size: .9rem;
 }
+
+.education-date {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.skill-card {
+    padding: 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.skill-card h3 {
+    color: var(--primary);
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* PORTFOLIO */
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
 }
 
-.artifact-card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 4px 12px rgba(11, 37, 69, 0.04);
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease, border-color 0.4s ease;
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s;
 }
 
-.artifact-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 16px 32px rgba(11, 37, 69, 0.1);
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(30,40,55,.1);
 }
 
-.card-number-header {
-    background: var(--navy);
-    color: var(--champagne);
-    padding: 20px;
+.project-top {
+    background: var(--primary);
+    color: white;
+    padding: 25px;
+    min-height: 115px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-.card-number-header .num {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: var(--champagne);
-    line-height: 1;
-}
-
-.card-number-header h2 {
-    font-size: 0.95rem;
-    margin: 0;
-    text-align: right;
-    max-width: 190px;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.card-body {
-    padding: 20px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Styles for Sub-Cards inside Card 02 */
-.talk-subgrid {
-    display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 15px;
 }
 
-.talk-card-item {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
+[data-theme="dark"] .project-top {
+    color: #151a23;
+}
+
+.project-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    opacity: .65;
+}
+
+.project-category {
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: .8;
+}
+
+.project-body {
+    padding: 25px;
+}
+
+.project-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.project-body p {
+    font-size: .88rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.project-tags {
     display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.talk-card-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+.project-tags span {
+    font-size: .72rem;
+    padding: 5px 11px;
+    background: var(--surface-alt);
+    color: var(--muted);
+    border-radius: 30px;
 }
 
-.talk-card-item img {
+.status {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+/* INDUSTRY TALKS */
+
+.talk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.talk-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform .25s;
+}
+
+.talk-card:hover {
+    transform: translateY(-5px);
+}
+
+.talk-card img {
     width: 100%;
-    height: 140px;
+    height: 235px;
     object-fit: cover;
+    display: block;
 }
 
-.talk-card-info {
-    padding: 12px;
+.talk-content {
+    padding: 25px;
 }
 
-.talk-card-info h4 {
-    font-size: 0.95rem;
-    color: var(--navy);
-    margin: 0 0 6px 0;
+.talk-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 10px;
 }
 
-[data-theme="dark"] .talk-card-info h4 {
-    color: var(--champagne);
+.talk-content p {
+    font-size: .88rem;
+    color: var(--muted);
+    margin-bottom: 18px;
 }
 
-.talk-card-info p {
-    font-size: 0.85rem;
-    color: var(--text-main);
-    margin: 0;
+.text-link {
+    color: var(--accent);
+    font-size: .85rem;
+    font-weight: 700;
 }
+
+/* CREDENTIALS */
+
+.credentials-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.credentials-box p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: 8px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: var(--primary);
+    color: white;
+    border-radius: 16px;
+    padding: 55px 35px;
+    text-align: center;
+}
+
+[data-theme="dark"] .contact-box {
+    color: #151a23;
+}
+
+.contact-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+}
+
+.contact-box p {
+    opacity: .8;
+    margin-bottom: 25px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
+    border: 1px solid rgba(255,255,255,.45);
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: .85rem;
+    transition: background .2s;
+}
+
+[data-theme="dark"] .contact-links a {
+    border-color: rgba(21,26,35,.5);
+}
+
+.contact-links a:hover {
+    background: rgba(255,255,255,.15);
+}
+
+/* FOOTER */
 
 footer {
+    border-top: 1px solid var(--border);
+    padding: 27px 0;
     text-align: center;
-    padding: 30px;
-    color: var(--footer-text);
-    border-top: 1px solid var(--border-color);
-    background-color: var(--footer-bg);
-    margin-top: 40px;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    color: var(--muted);
+    font-size: .8rem;
 }
 
-/* Animations */
-@keyframes pageFloat {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-2px); }
-    100% { transform: translateY(0px); }
+/* ANIMATIONS */
+
+.fade-in {
+    animation: appear .8s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 45px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .section {
+        padding: 65px 0;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .profile-frame {
+        width: 220px;
+        height: 285px;
+    }
+
+    .portfolio-grid, .talk-grid, .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .education-card {
+        flex-direction: column;
+    }
+
+    .contact-box {
+        padding: 40px 20px;
+    }
+
+    .contact-box h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            T<span>.</span>S
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#talks">Industry Talks</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+    <div class="theme-switch-wrapper">
+        <span>Dark Mode</span>
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+        ☰
+    </button>
+</div>
+  
+</nav>
+
 <main>
-    <!-- Welcome Section with Title, Intro, and Portrait -->
-    <section id="home" class="welcome">
-        <div class="welcome-container">
-            <div class="header-content">
-                <h1>WELCOME TO TEEDCHANAA'S E-PORTFOLIO</h1>
-                <h2>Exploring. Learning. Innovating</h2>
-                <p>
-                    Hello, I'm Teedchanaa A/P Sugumaran! This is my personal e-portfolio documenting my academic journey, projects, and growth. With a growing interest in Computer Science, I'm eager to explore technology, develop my technical skills and discover new possibilities through continuous learning.
-                </p>
-                <!-- Dark Mode Toggle Switch -->
-                <div class="theme-switch-wrapper">
-                    <span id="theme-label">Dark Mode</span>
-                    <label class="switch">
-                        <input type="checkbox" id="theme-toggle-checkbox">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-            </div>
-            <!-- Arch-Shaped Vertical Portrait (Wider and Longer) -->
-            <div class="portrait-container">
-                <img src="PATH_TO_YOUR_PORTRAIT_IMAGE" alt="Teedchanaa Portrait">
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="fade-in">
+            <div class="hero-label">ACADEMIC E-PORTFOLIO · 2026</div>
+
+            <h1>
+                Hello, I'm<br>
+                <span>Teedchanaa.</span>
+            </h1>
+
+            <p class="hero-description">
+                An aspiring Computer Science student with a growing interest
+                in technology, problem-solving and innovation. This portfolio
+                showcases my academic experiences, projects and continuous
+                journey of learning and personal development.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-primary">
+                    Explore My Work →
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    Discover More
+                </a>
             </div>
         </div>
-    </section>
 
-    <!-- About Me Section -->
-    <section id="about" class="about-section">
-        <h2 class="section-title">About Me</h2>
+        <div class="hero-visual fade-in">
+    <div class="profile-frame">
+        <img
+            src="profile.jpg"
+            alt="Portrait of Teedchanaa Sugumaran"
+            class="profile-photo"
+        >
+        <div class="profile-caption">TEEDCHANAA SUGUMARAN</div>
+    </div>
+</div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">01 / Introduction</div>
+            <h2>About Me</h2>
+            <p>
+                Getting to know my background, interests and the values
+                that shape my academic journey.
+            </p>
+        </div>
+
         <div class="about-grid">
-            <!-- 01 -->
+
             <div class="about-card">
-                <div class="about-card-header">
-                    <span class="num">01</span>
-                    <h3>Core Information</h3>
-                </div>
-                <div class="about-card-body">
-                    <div class="description-box" style="line-height: 1.8;">
-                        <p style="margin: 0 0 10px 0;">&rarr; Completed Foundation in Science at AIMST University (2025/26)</p>
-                        <p style="margin: 0 0 5px 0; font-weight: bold;">&rarr; Skills:</p>
-                        <ul style="margin: 0 0 10px 20px; padding: 0;">
-                            <li>Basic computer knowledge</li>
-                            <li>Problem-solving skills</li>
-                            <li>Logical thinking</li>
-                            <li>Willingness to learn programming</li>
-                            <li>Communication and teamwork</li>
-                        </ul>
-                        <p style="margin: 0 0 5px 0; font-weight: bold;">&rarr; Interests:</p>
-                        <ul style="margin: 0 0 0 20px; padding: 0;">
-                            <li>Technology and computers</li>
-                            <li>Learning programming</li>
-                            <li>Organising and analysing information</li>
-                        </ul>
+                <h3>My Story</h3>
+
+                <p>
+                    Hello! I'm Teedchanaa A/P Sugumaran. I completed my
+                    Foundation in Science at AIMST University during
+                    the 2025/26 academic session.
+                </p>
+
+                <br>
+
+                <p>
+                    My interest in Computer Science motivates me to explore
+                    how technology works and how it can be used to solve
+                    real-world problems. I am particularly interested in
+                    developing my programming knowledge, strengthening my
+                    logical thinking and gaining practical experience.
+                </p>
+
+                <br>
+
+                <p>
+                    I believe that learning is a continuous process.
+                    Through coursework, collaborative activities and
+                    independent exploration, I aim to build a strong
+                    foundation for my future in the technology field.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Personal Overview</h3>
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <strong>Full Name</strong>
+                        <span>Teedchanaa A/P Sugumaran</span>
                     </div>
+
+                    <div class="info-item">
+                        <strong>Academic Background</strong>
+                        <span>Foundation in Science</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Current Academic Focus</strong>
+                        <span>SCST1133</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Areas of Interest</strong>
+                        <span>Computer Science, Programming and Technology</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Personal Values</strong>
+                        <span>Curiosity, responsibility and continuous improvement</span>
+                    </div>
+
                 </div>
             </div>
 
-            <!-- 02 -->
-            <div class="about-card">
-                <div class="about-card-header">
-                    <span class="num">03</span>
-                    <h3>Credentials &amp; Learning</h3>
-                </div>
-                <div class="about-card-body">
-                    <div class="description-box">
-                        Relevant courses, certificates, workshops, or key achievements...
-                    </div>
-                </div>
-            </div>
-
-            <!-- 03 -->
-            <div class="about-card">
-                <div class="about-card-header">
-                    <span class="num">04</span>
-                    <h3>Professional Links</h3>
-                </div>
-                <div class="about-card-body">
-                    <div class="description-box" style="line-height: 1.8;">
-                        <p style="margin: 0 0 10px 0;">
-                            &rarr; <strong>GitHub profile:</strong> <a href="https://github.com/teedchanaask19-coder" target="_blank" style="color: var(--champagne); text-decoration: underline;">@teedchanaask19-coder</a>
-                        </p>
-                        <p style="margin: 0 0 10px 0;">
-                            &rarr; <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/teedchanaa-sugumaran-593b75442" target="_blank" style="color: var(--champagne); text-decoration: underline;">View LinkedIn Profile</a>
-                        </p>
-                        <!-- UTM Picture Added Here -->
-                        <div style="margin-top: 15px; text-align: center;">
-                            <img src="PATH_TO_YOUR_UTM_IMAGE" alt="UTM Logo/Picture" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color);">
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Journey Section -->
-    <section id="journey" class="journey-section">
-        <h2 class="section-title">My Journey So Far</h2>
+<!-- EDUCATION -->
+<section class="section" id="education" style="background:var(--surface-alt);">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">02 / Academic Background</div>
+            <h2>Education & Skills</h2>
+            <p>
+                Building knowledge and developing essential skills
+                through academic learning and practical experiences.
+            </p>
+        </div>
+
+        <div class="education-card">
+
+            <div class="education-icon">🎓</div>
+
+            <div>
+                <h3>Foundation in Science</h3>
+                <p>AIMST University</p>
+                <span class="education-date">2025 / 2026</span>
+            </div>
+
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <h3>Technical Foundation</h3>
+                <p>
+                    Basic computer knowledge, introductory programming
+                    concepts and familiarity with digital tools.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Problem Solving</h3>
+                <p>
+                    Developing logical thinking, analytical skills
+                    and structured approaches to solving problems.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Communication</h3>
+                <p>
+                    Practising effective communication, collaboration
+                    and participation in group activities.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Teamwork</h3>
+                <p>
+                    Learning to share ideas, contribute to discussions
+                    and work towards common objectives.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Continuous Learning</h3>
+                <p>
+                    Exploring new concepts, improving existing knowledge
+                    and remaining open to new challenges.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Areas of Interest</h3>
+                <p>
+                    Programming, data, technology, information
+                    organisation and digital innovation.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">03 / My Work</div>
+            <h2>Academic Portfolio</h2>
+            <p>
+                A collection of coursework, projects and learning
+                experiences that contribute to my academic development.
+            </p>
+        </div>
+
         <div class="portfolio-grid">
-            
-            <!-- Card 01: Design Thinking & Figma Project -->
-            <div class="artifact-card">
-                <div class="card-number-header">
-                    <span class="num">01</span>
-                    <h2>Design Thinking &amp; Figma</h2>
+
+            <!-- PROJECT 1 -->
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">01</span>
+                    <span class="project-category">UI / UX DESIGN</span>
                 </div>
-                <div class="card-body">
-                    <div class="description-box">
-                        Still in progress...
+
+                <div class="project-body">
+                    <span class="status">● In Development</span>
+
+                    <h3>Design Thinking & Figma</h3>
+
+                    <p>
+                        Exploring the design thinking process and
+                        user-centred design principles through interface
+                        planning and prototyping using Figma.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Design Thinking</span>
+                        <span>Figma</span>
+                        <span>UI / UX</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Card 02: Industry Talks (Creative Thinking & Case Study: Ortech) -->
-            <div class="artifact-card">
-                <div class="card-number-header">
-                    <span class="num">02</span>
-                    <h2>Industry Talks &amp; Visits</h2>
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">02</span>
+                    <span class="project-category">INDUSTRY EXPOSURE</span>
                 </div>
-                <div class="card-body">
-                    <div class="talk-subgrid">
-                        
-                        <!-- Talk 1 -->
-                        <a href="detail.html?talk=1" class="talk-card-item">
-                            <img src="talk1.jpg.jpeg" alt="Creative Thinking Talk">
-                            <div class="talk-card-info">
-                                <h4>Overview of Industry Talk 1</h4>
-                                <p>Industry talk on creative thinking, teaching innovation and practical development...</p>
-                            </div>
-                        </a>
 
-                        <!-- Talk 2 -->
-                        <a href="detail.html?talk=2" class="talk-card-item">
-                            <img src="talk2.jpg.jpeg" alt="Case Study Ortech Talk">
-                            <div class="talk-card-info">
-                                <h4>Overview of Industry Talk 2</h4>
-                                <p>Learn how ORTECH applies analytics engineering in practice through a real case study...</p>
-                            </div>
-                        </a>
+                <div class="project-body">
+                    <span class="status">● Learning Reflection</span>
 
+                    <h3>Industry Talks & Visits</h3>
+
+                    <p>
+                        Exploring professional perspectives through
+                        industry talks, including creative thinking,
+                        teaching innovation and the ORTECH case study.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Industry Insights</span>
+                        <span>Innovation</span>
+                        <span>Case Study</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Card 03: Data Engineering Lifecycle Video -->
-            <div class="artifact-card">
-                <div class="card-number-header">
-                    <span class="num">03</span>
-                    <h2>Data Engineering Video</h2>
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">03</span>
+                    <span class="project-category">DATA ENGINEERING</span>
                 </div>
-                <div class="card-body">
-                    <div class="description-box">
-                        Will be updated...
+
+                <div class="project-body">
+                    <span class="status">● To Be Updated</span>
+
+                    <h3>Data Engineering Lifecycle</h3>
+
+                    <p>
+                        This section is reserved for my data engineering
+                        video work, including relevant concepts,
+                        explanations and learning reflections.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Data Engineering</span>
+                        <span>Learning</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Card 04: Data Acquisition Work -->
-            <div class="artifact-card">
-                <div class="card-number-header">
-                    <span class="num">04</span>
-                    <h2>Data Acquisition Work</h2>
+            </article>
+
+            <!-- PROJECT 4 -->
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">04</span>
+                    <span class="project-category">DATA MANAGEMENT</span>
                 </div>
-                <div class="card-body">
-                    <div class="description-box">
-                        Update Soon...
+
+                <div class="project-body">
+                    <span class="status">● To Be Updated</span>
+
+                    <h3>Data Acquisition Work</h3>
+
+                    <p>
+                        A dedicated space for documenting data acquisition
+                        coursework, methods, activities and the knowledge
+                        gained throughout the learning process.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Data Acquisition</span>
+                        <span>Coursework</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Card 05: Presentation & Other Activities -->
-            <div class="artifact-card">
-                <div class="card-number-header">
-                    <span class="num">05</span>
-                    <h2>Presentations &amp; Activities</h2>
+            </article>
+
+            <!-- PROJECT 5 -->
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">05</span>
+                    <span class="project-category">PRESENTATION</span>
                 </div>
-                <div class="card-body">
-                    <div class="description-box">
-                        Upcoming Soon...
+
+                <div class="project-body">
+                    <span class="status">● To Be Updated</span>
+
+                    <h3>Presentations & Activities</h3>
+
+                    <p>
+                        A space to showcase academic presentations,
+                        collaborative activities and other learning
+                        experiences throughout the course.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Communication</span>
+                        <span>Teamwork</span>
+                        <span>Presentation</span>
                     </div>
                 </div>
+
+            </article>
+
+            <!-- PROJECT 6 -->
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">06</span>
+                    <span class="project-category">PROFESSIONAL DEVELOPMENT</span>
+                </div>
+
+                <div class="project-body">
+                    <span class="status">● To Be Updated</span>
+
+                    <h3>Credentials & Learning</h3>
+
+                    <p>
+                        A section for relevant certificates, workshops,
+                        academic achievements and additional learning
+                        experiences as they are completed.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Certificates</span>
+                        <span>Achievements</span>
+                        <span>Development</span>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- INDUSTRY TALKS -->
+<section class="section" id="talks" style="background:var(--surface-alt);">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">04 / Professional Exposure</div>
+            <h2>Industry Talks & Visits</h2>
+            <p>
+                Learning beyond the classroom through exposure to
+                professional ideas, industry experiences and practical
+                perspectives.
+            </p>
+        </div>
+
+        <div class="talk-grid">
+
+            <article class="talk-card">
+
+                <img src="talk1.jpg.jpeg"
+                     alt="Industry Talk 1: Creative Thinking">
+
+                <div class="talk-content">
+
+                    <span class="project-category">INDUSTRY TALK 01</span>
+
+                    <h3>Creative Thinking & Innovation</h3>
+
+                    <p>
+                        An opportunity to explore creative thinking,
+                        teaching innovation and practical approaches
+                        to development.
+                    </p>
+
+                    <a href="detail.html?talk=1" class="text-link">
+                        Explore Talk 01 →
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="talk-card">
+
+                <img src="talk2.jpg.jpeg"
+                     alt="Industry Talk 2: ORTECH Case Study">
+
+                <div class="talk-content">
+
+                    <span class="project-category">INDUSTRY TALK 02</span>
+
+                    <h3>ORTECH Analytics Engineering Case Study</h3>
+
+                    <p>
+                        An introduction to how ORTECH applies analytics
+                        engineering in a practical industry context
+                        through a real-world case study.
+                    </p>
+
+                    <a href="detail.html?talk=2" class="text-link">
+                        Explore Talk 02 →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="section" id="credentials">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">05 / Recognition & Development</div>
+            <h2>Credentials & Learning</h2>
+            <p>
+                Documenting additional learning experiences and
+                accomplishments as part of my personal development.
+            </p>
+        </div>
+
+        <div class="credentials-box">
+
+            <h3>My Learning Record</h3>
+
+            <p>
+                This section will feature relevant certificates,
+                workshops, training programmes and academic
+                achievements as I continue developing my knowledge
+                and skills.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <h2>Let's Connect</h2>
+
+            <p>
+                Thank you for exploring my academic journey.
+                Connect with me through my professional platforms.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="https://github.com/teedchanaask19-coder"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+                <a href="https://www.linkedin.com/in/teedchanaa-sugumaran-593b75442"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
             </div>
 
         </div>
-    </section>
+
+    </div>
+
+</section>
+
 </main>
 
+<!-- FOOTER -->
 <footer>
-    <p>&copy; 2026 Teedchanaa Sugumaran | SCST1133</p>
+    <div class="container">
+        <p>
+            © 2026 Teedchanaa Sugumaran.
+            Academic E-Portfolio | SCST1133
+        </p>
+        <p style="margin-top:5px;">
+            Designed with purpose. Built through continuous learning.
+        </p>
+    </div>
 </footer>
 
-<!-- JavaScript to Handle Theme Switcher -->
+<!-- JAVASCRIPT -->
 <script>
-const themeToggle = document.getElementById('theme-toggle-checkbox');
-const themeLabel = document.getElementById('theme-label');
 
-themeToggle.addEventListener('change', () => {
-    if (themeToggle.checked) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeLabel.textContent = 'Light Mode';
+// DARK / LIGHT MODE
+
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeToggle.textContent = "☀";
+}
+
+themeToggle.addEventListener("click", () => {
+
+    const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+
+    if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+        themeToggle.textContent = "☾";
     } else {
-        document.documentElement.removeAttribute('data-theme');
-        themeLabel.textContent = 'Dark Mode';
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+        themeToggle.textContent = "☀";
     }
+
 });
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+
+});
+
 </script>
+
 </body>
 </html>
