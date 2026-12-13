@@ -202,3 +202,58 @@ section {
   display: block;
   border-radius: inherit;
 }
+
+/* =========================================
+   9. CREDENTIALS & LEARNING SECTION
+========================================= */
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.learning-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e8dfd0;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(20, 10, 35, 0.08);
+}
+
+.learning-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.learning-card h3 {
+    color: #1a0b2e;
+    margin: 0 0 12px;
+    font-size: 1.3rem;
+}
+
+.learning-card p {
+    color: #716a78;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.learning-card ul {
+    padding-left: 20px;
+    color: #51495a;
+}
+
+.learning-card li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 650px) {
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+}
