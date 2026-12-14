@@ -1,1 +1,392 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FYWC 2026 | Teedchanaa's E-Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-alt: #efeee9;
+    --text: #282b32;
+    --muted: #777a82;
+    --primary: #243b53;
+    --accent: #b68c62;
+    --border: #e7e3dc;
+    --shadow: 0 10px 35px rgba(30,40,55,.06);
+}
+
+[data-theme="dark"] {
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
+    --text: #f2f0eb;
+    --muted: #b2b7c1;
+    --primary: #d7b58b;
+    --accent: #d7b58b;
+    --border: #354050;
+    --shadow: 0 10px 35px rgba(0,0,0,.18);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.75;
+}
+
+.container {
+    width: min(900px, 90%);
+    margin: auto;
+}
+
+.back-btn {
+    display: inline-block;
+    margin: 35px 0 28px;
+    padding: 10px 17px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: var(--bg);
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+}
+
+h1 {
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 15px 0 30px;
+    max-width: 700px;
+}
+
+.section {
+    margin-top: 40px;
+}
+
+h2 {
+    font-size: 1.65rem;
+    margin-bottom: 17px;
+}
+
+.details-box,
+.reflection-box,
+.certificate-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.detail-label {
+    display: block;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.detail-wide {
+    grid-column: 1 / -1;
+}
+
+.reflection-box {
+    border-left: 4px solid var(--accent);
+    color: var(--muted);
+}
+
+/* PHOTO GALLERY */
+
+.gallery-intro {
+    color: var(--muted);
+    margin: -5px 0 18px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+}
+
+.photo-placeholder {
+    min-height: 220px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+}
+
+.photo-placeholder.featured {
+    grid-row: span 2;
+    min-height: 100%;
+}
+
+.placeholder-icon {
+    font-size: 2.3rem;
+}
+
+.photo-placeholder strong {
+    font-size: .85rem;
+}
+
+.photo-placeholder small {
+    font-size: .75rem;
+}
+
+/* CERTIFICATE */
+
+.certificate-placeholder {
+    min-height: 220px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+.certificate-placeholder span {
+    font-size: 2.7rem;
+}
+
+.certificate-placeholder strong {
+    color: var(--primary);
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    margin-top: 65px;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+@media(max-width: 600px) {
+    .details-grid,
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-wide {
+        grid-column: auto;
+    }
+
+    .photo-placeholder.featured {
+        grid-row: auto;
+        min-height: 220px;
+    }
+
+    .details-box,
+    .reflection-box,
+    .certificate-box {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <a href="programmes.html" class="back-btn">
+        ← Back to Programmes
+    </a>
+
+    <!-- HEADER -->
+    <header>
+        <p class="eyebrow">Programmes & Events · 01</p>
+
+        <h1>First Year Welcoming Camp 2026 (FYWC)</h1>
+
+        <p class="subtitle">
+            A chance to step out of my comfort zone, meet new people,
+            make unforgettable memories and be part of something exciting!
+        </p>
+    </header>
+
+    <!-- PROGRAMME DETAILS -->
+    <section class="section">
+
+        <h2>📋 Programme Details</h2>
+
+        <div class="details-box">
+
+            <div class="details-grid">
+
+                <div>
+                    <span class="detail-label">Programme Name</span>
+                    <span class="detail-value">
+                        First Year Welcoming Camp 2026 (FYWC)
+                    </span>
+                </div>
+
+                <div>
+                    <span class="detail-label">Date</span>
+                    <span class="detail-value">25 October 2026</span>
+                </div>
+
+                <div>
+                    <span class="detail-label">Venue</span>
+                    <span class="detail-value">Dewan Kuliah L50</span>
+                </div>
+
+                <div>
+                    <span class="detail-label">Participation</span>
+                    <span class="detail-value">Participant</span>
+                </div>
+
+                <div class="detail-wide">
+                    <span class="detail-label">Description</span>
+                    <span class="detail-value">
+                        A chance to step out of the comfort zone,
+                        meet new people, make unforgettable memories,
+                        and be part of something exciting!
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MY INVOLVEMENT -->
+    <section class="section">
+
+        <h2>🌟 My Involvement</h2>
+
+        <div class="reflection-box">
+
+            I participated in the First Year Welcoming Camp 2026
+            and joined all the activities conducted throughout
+            the programme.
+
+            <br><br>
+
+            The experience gave me an opportunity to step outside
+            my comfort zone, interact with fellow students,
+            build new friendships and take part in different
+            activities as part of university life.
+
+        </div>
+
+    </section>
+
+    
+<!-- PROGRAMME PHOTO GALLERY -->
+<section class="programme-gallery">
+
+    <h2>Programme Gallery</h2>
+    <p>Highlights from the First Year Welcoming Camp 2026.</p>
+
+    <!-- MAIN PHOTO -->
+    <div class="main-photo">
+        <img src="images/programmes/fywc/main.jpg"
+             alt="First Year Welcoming Camp 2026 main photo">
+    </div>
+
+    <!-- ADDITIONAL PHOTOS -->
+    <div class="additional-photos">
+
+        <img src="images/programmes/fywc/photo1.jpg" alt="FYWC Photo 1">
+
+        <img src="images/programmes/fywc/photo2.jpg" alt="FYWC Photo 2">
+
+        <img src="images/programmes/fywc/photo3.jpg" alt="FYWC Photo 3">
+
+        <img src="images/programmes/fywc/photo4.jpg" alt="FYWC Photo 4">
+
+        <img src="images/programmes/fywc/photo5.jpg" alt="FYWC Photo 5">
+
+        <img src="images/programmes/fywc/photo6.jpg" alt="FYWC Photo 6">
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATE SECTION -->
+<section class="certificate-section">
+
+    <h2>Certificate of Participation</h2>
+
+    <div class="certificate-placeholder">
+        <span>📜</span>
+        <p>Certificate will be added soon.</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Teedchanaa Sugumaran | Academic E-Portfolio
+</footer>
+
+<script>
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+}
+</script>
+
+</body>
+</html>
+
