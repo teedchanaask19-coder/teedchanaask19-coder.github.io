@@ -339,6 +339,7 @@ section {
     font-size: 40px;
 }
 
+
 /* =========================================
    12. GALLERY MOBILE RESPONSIVE
 ========================================= */
@@ -353,7 +354,12 @@ section {
         gap: 10px;
     }
 
-   
+    .additional-photos img {
+        height: 150px;
+    }
+}
+
+
 /* =========================================
    13. NAVIGATION HOVER EFFECT
 ========================================= */
@@ -376,10 +382,4 @@ section {
 
 .nav-links a:hover::after {
     width: 100%;
-}
-
-
-    .additional-photos img {
-        height: 150px;
-    }
 }
