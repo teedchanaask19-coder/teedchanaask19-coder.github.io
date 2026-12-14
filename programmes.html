@@ -1,1 +1,425 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Programmes & Events | Teedchanaa's E-Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-alt: #efeee9;
+    --text: #282b32;
+    --muted: #777a82;
+    --primary: #243b53;
+    --accent: #b68c62;
+    --border: #e7e3dc;
+    --shadow: 0 10px 35px rgba(30,40,55,.06);
+}
+
+[data-theme="dark"] {
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
+    --text: #f2f0eb;
+    --muted: #b2b7c1;
+    --primary: #d7b58b;
+    --accent: #d7b58b;
+    --border: #354050;
+    --shadow: 0 10px 35px rgba(0,0,0,.18);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.back-link {
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+/* HEADER */
+
+.page-header {
+    padding: 75px 0 55px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.2;
+}
+
+.page-header p {
+    max-width: 650px;
+    margin: 15px auto 0;
+    color: var(--muted);
+}
+
+/* EVENT CATALOGUE */
+
+.catalogue {
+    padding: 15px 0 100px;
+}
+
+.catalogue-heading {
+    margin-bottom: 30px;
+}
+
+.catalogue-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+.catalogue-heading p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: 5px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.event-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(30,40,55,.12);
+}
+
+/* IMAGE PLACEHOLDER */
+
+.event-image {
+    height: 245px;
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.event-image .icon {
+    font-size: 2.8rem;
+}
+
+.event-image span:last-child {
+    font-size: .78rem;
+    letter-spacing: 1px;
+}
+
+/* CARD CONTENT */
+
+.event-content {
+    padding: 25px;
+}
+
+.event-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 13px;
+}
+
+.event-category {
+    color: var(--accent);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.event-status {
+    color: var(--muted);
+    font-size: .72rem;
+    background: var(--surface-alt);
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.event-content h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    font-size: 1.4rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.event-date {
+    color: var(--accent);
+    font-size: .82rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.event-content p {
+    color: var(--muted);
+    font-size: .88rem;
+    margin-bottom: 20px;
+}
+
+.event-details {
+    display: inline-block;
+    color: var(--accent);
+    font-size: .87rem;
+    font-weight: 700;
+    transition: opacity .2s;
+}
+
+.event-details:hover {
+    opacity: .7;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        padding: 55px 0 40px;
+    }
+
+    .event-image {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="container nav-inner">
+
+        <a href="index.html" class="logo">
+            T<span>.</span>S
+        </a>
+
+        <a href="index.html" class="back-link">
+            ← Back to Portfolio
+        </a>
+
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+    <div class="container">
+
+        <div class="eyebrow">05 / Personal Development</div>
+
+        <h1>Programmes & Events</h1>
+
+        <p>
+            Exploring university life beyond the classroom through
+            programmes, seminars, workshops and meaningful experiences
+            that contribute to my personal growth.
+        </p>
+
+    </div>
+</header>
+
+<!-- EVENT CATALOGUE -->
+<main class="catalogue">
+
+    <div class="container">
+
+        <div class="catalogue-heading">
+            <h2>My Experiences</h2>
+            <p>
+                A collection of programmes and events I have participated in.
+            </p>
+        </div>
+
+        <div class="event-grid">
+
+            <!-- EVENT 01: FYWC -->
+            <article class="event-card">
+
+                <!-- MAIN PHOTO PLACEHOLDER -->
+                <div class="event-image">
+                    <span class="icon">📸</span>
+                    <span>EVENT PHOTOGRAPH</span>
+                    <span>Image will be added later</span>
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-meta">
+                        <span class="event-category">
+                            UNIVERSITY ENGAGEMENT
+                        </span>
+
+                        <span class="event-status">
+                            Completed
+                        </span>
+                    </div>
+
+                    <h3>First Year Welcoming Camp 2026 (FYWC)</h3>
+
+                    <div class="event-date">
+                        25 October 2026
+                    </div>
+
+                    <p>
+                        An opportunity to step out of my comfort zone,
+                        meet new people, participate in exciting activities
+                        and create unforgettable memories.
+                    </p>
+
+                    <a href="fywc.html" class="event-details">
+                        View Details →
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- FUTURE EVENT PLACEHOLDER -->
+            <article class="event-card">
+
+                <div class="event-image">
+                    <span class="icon">✦</span>
+                    <span>MORE EXPERIENCES</span>
+                    <span>Upcoming portfolio entry</span>
+                </div>
+
+                <div class="event-content">
+
+                    <div class="event-meta">
+                        <span class="event-category">
+                            LEARNING EXPERIENCES
+                        </span>
+                    </div>
+
+                    <h3>More Programmes & Events</h3>
+
+                    <p>
+                        This space is reserved for future university
+                        programmes, seminars, workshops and other
+                        meaningful experiences.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        © 2026 Teedchanaa Sugumaran | Academic E-Portfolio
+    </div>
+</footer>
+
+<script>
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+}
+</script>
+
+</body>
+</html>
+
