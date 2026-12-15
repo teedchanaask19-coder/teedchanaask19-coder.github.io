@@ -206,6 +206,7 @@ section {
 /* =========================================
    9. CREDENTIALS & LEARNING SECTION
 ========================================= */
+
 .learning-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -215,10 +216,12 @@ section {
 
 .learning-card {
     padding: 28px;
-    background: #ffffff;
-    border: 1px solid #e8dfd0;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 16px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
 }
 
 .learning-card:hover {
@@ -232,20 +235,20 @@ section {
 }
 
 .learning-card h3 {
-    color: #1a0b2e;
+    color: var(--navy);
     margin: 0 0 12px;
     font-size: 1.3rem;
 }
 
 .learning-card p {
-    color: #716a78;
+    color: var(--text-muted);
     line-height: 1.7;
     margin-bottom: 18px;
 }
 
 .learning-card ul {
     padding-left: 20px;
-    color: #51495a;
+    color: var(--text-muted);
 }
 
 .learning-card li {
@@ -257,7 +260,6 @@ section {
         grid-template-columns: 1fr;
     }
 }
-
 
 /* =========================================
    10. PROGRAMME PHOTO GALLERY
@@ -312,6 +314,10 @@ section {
 
 .additional-photos img:hover {
     transform: scale(1.03);
+}
+[data-theme="dark"] .programme-gallery h2,
+[data-theme="dark"] .certificate-section h2 {
+    color: var(--champagne);
 }
 
 /* =========================================
