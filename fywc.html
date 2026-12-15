@@ -140,74 +140,101 @@ h2 {
     color: var(--muted);
 }
 
-/* PHOTO GALLERY */
+/* =========================================
+   PROGRAMME PHOTO GALLERY
+========================================= */
 
-.gallery-intro {
-    color: var(--muted);
-    margin: -5px 0 18px;
+.programme-gallery {
+    margin: 45px 0;
 }
 
-.photo-grid {
+.programme-gallery h2,
+.certificate-section h2 {
+    margin-bottom: 12px;
+}
+
+.programme-gallery p,
+.certificate-section p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.main-photo {
+    width: 100%;
+    height: 420px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: var(--surface-alt);
+}
+
+.main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.additional-photos {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
 
-.photo-placeholder {
-    min-height: 220px;
-    border: 1px dashed var(--border);
+.additional-photos img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
     border-radius: 12px;
+    display: block;
     background: var(--surface-alt);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    text-align: center;
-    padding: 20px;
+    transition: transform .3s ease;
 }
 
-.photo-placeholder.featured {
-    grid-row: span 2;
-    min-height: 100%;
+.additional-photos img:hover {
+    transform: scale(1.03);
 }
 
-.placeholder-icon {
-    font-size: 2.3rem;
+/* =========================================
+   CERTIFICATE SECTION
+========================================= */
+
+.certificate-section {
+    margin: 50px 0;
 }
 
-.photo-placeholder strong {
-    font-size: .85rem;
+.certificate-viewer {
+    width: 100%;
+    height: 550px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--surface);
 }
 
-.photo-placeholder small {
-    font-size: .75rem;
+.certificate-viewer iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
-/* CERTIFICATE */
-
-.certificate-placeholder {
-    min-height: 220px;
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    background: var(--surface-alt);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
+.certificate-button {
+    display: inline-block;
+    margin: 8px 10px 8px 0;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: .3s ease;
 }
 
-.certificate-placeholder span {
-    font-size: 2.7rem;
-}
-
-.certificate-placeholder strong {
-    color: var(--primary);
+.certificate-button:hover {
+    background: var(--accent);
+    color: white;
 }
 
 footer {
@@ -219,9 +246,13 @@ footer {
     font-size: .8rem;
 }
 
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media(max-width: 600px) {
-    .details-grid,
-    .photo-grid {
+
+    .details-grid {
         grid-template-columns: 1fr;
     }
 
@@ -229,15 +260,26 @@ footer {
         grid-column: auto;
     }
 
-    .photo-placeholder.featured {
-        grid-row: auto;
-        min-height: 220px;
+    .details-box,
+    .reflection-box {
+        padding: 19px;
     }
 
-    .details-box,
-    .reflection-box,
-    .certificate-box {
-        padding: 19px;
+    .main-photo {
+        height: 250px;
+    }
+
+    .additional-photos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .additional-photos img {
+        height: 150px;
+    }
+
+    .certificate-viewer {
+        height: 350px;
     }
 }
 </style>
@@ -269,7 +311,6 @@ footer {
         <h2>📋 Programme Details</h2>
 
         <div class="details-box">
-
             <div class="details-grid">
 
                 <div>
@@ -304,9 +345,7 @@ footer {
                 </div>
 
             </div>
-
         </div>
-
     </section>
 
     <!-- MY INVOLVEMENT -->
@@ -315,7 +354,6 @@ footer {
         <h2>🌟 My Involvement</h2>
 
         <div class="reflection-box">
-
             I participated in the First Year Welcoming Camp 2026
             and joined all the activities conducted throughout
             the programme.
@@ -326,54 +364,83 @@ footer {
             my comfort zone, interact with fellow students,
             build new friendships and take part in different
             activities as part of university life.
+        </div>
+
+    </section>
+
+    <!-- PROGRAMME PHOTO GALLERY -->
+    <section class="programme-gallery">
+
+        <h2>Programme Gallery</h2>
+
+        <p>
+            Highlights from the First Year Welcoming Camp 2026.
+        </p>
+
+        <!-- MAIN PHOTO -->
+        <div class="main-photo">
+            <img src="photo1.jpg.jpeg"
+                 alt="FYWC Main Photo">
+        </div>
+
+        <!-- ADDITIONAL PHOTOS -->
+        <div class="additional-photos">
+
+            <img src="photo2.jpg.jpeg" alt="FYWC Photo 2">
+
+            <img src="photo3.jpg.jpeg" alt="FYWC Photo 3">
+
+            <img src="photo4.jpg.jpeg" alt="FYWC Photo 4">
+
+            <img src="photo5.jpg.jpeg" alt="FYWC Photo 5">
+
+            <img src="photo6.jpg.jpeg" alt="FYWC Photo 6">
 
         </div>
 
     </section>
-    
-<!-- PROGRAMME PHOTO GALLERY -->
-<section class="programme-gallery">
-    <h2>Programme Gallery</h2>
-    <p>Highlights from the First Year Welcoming Camp 2026.</p>
 
-    <div class="main-photo">
-        <img src="photo1.jpg.jpeg" alt="FYWC Main Photo">
-    </div>
+    <!-- CERTIFICATE SECTION -->
+    <section class="certificate-section">
 
-    <div class="additional-photos">
-        <img src="photo2.jpg.jpeg" alt="FYWC Photo 2">
-        <img src="photo3.jpg.jpeg" alt="FYWC Photo 3">
-        <img src="photo4.jpg.jpeg" alt="FYWC Photo 4">
-        <img src="photo5.jpg.jpeg" alt="FYWC Photo 5">
-        <img src="photo6.jpg.jpeg" alt="FYWC Photo 6">
-    </div>
-</section>
+        <h2>Certificate of Participation</h2>
 
-<!-- CERTIFICATE SECTION -->
-<section class="certificate-section">
-    <h2>Certificate of Participation</h2>
+        <p>
+            Official certificate awarded for participating
+            in the First Year Welcoming Camp 2026.
+        </p>
 
-    <p>
-        Official certificate awarded for participating
-        in the First Year Welcoming Camp 2026.
-    </p>
+        <!-- PDF PREVIEW -->
+        <div class="certificate-viewer">
 
-    <div class="certificate-viewer">
-        <iframe
-            src="fywc-certificate.pdf"
-            title="FYWC Certificate">
-        </iframe>
-    </div>
+            <iframe
+                src="fywc-certificate.pdf"
+                title="FYWC Certificate">
+            </iframe>
 
-    <a href="fywc-certificate.pdf"
-       target="_blank"
-       class="certificate-button">
-        View Full Certificate ↗
-    </a>
+        </div>
 
-    <a href="fywc-certificate.pdf"
-       download
-       class="certificate-button">
-        Download Certificate ↓
-    </a>
-</section>
+        <!-- CERTIFICATE BUTTONS -->
+        <a href="fywc-certificate.pdf"
+           target="_blank"
+           class="certificate-button">
+            View Full Certificate ↗
+        </a>
+
+        <a href="fywc-certificate.pdf"
+           download
+           class="certificate-button">
+            Download Certificate ↓
+        </a>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Teedchanaa Sugumaran | Academic E-Portfolio
+</footer>
+
+</body>
+</html>
