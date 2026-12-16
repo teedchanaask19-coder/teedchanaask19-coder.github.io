@@ -1,1 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Clubs & Student Involvement | Academic Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-alt: #efeee9;
+    --text: #282b32;
+    --muted: #777a82;
+    --primary: #243b53;
+    --accent: #b68c62;
+    --border: #e7e3dc;
+    --shadow: 0 10px 35px rgba(30,40,55,.06);
+}
+
+[data-theme="dark"] {
+    --bg: #171b22;
+    --surface: #222833;
+    --surface-alt: #2b3340;
+    --text: #f2f0eb;
+    --muted: #b4b7bf;
+    --primary: #d2b48c;
+    --accent: #d2b48c;
+    --border: #39414d;
+    --shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+.navbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* PAGE INTRO */
+.page-header {
+    text-align: center;
+    padding: 75px 0 45px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    font-size: clamp(2.2rem, 5vw, 3.3rem);
+    margin: 12px 0;
+}
+
+.page-header p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+/* CLUB PROFILE */
+.club-profile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 55px;
+}
+
+.club-logo {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+.club-info h2 {
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.club-tag {
+    display: inline-block;
+    background: var(--surface-alt);
+    color: var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.club-info p {
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+/* ACTIVITIES */
+.activities-section {
+    padding-bottom: 75px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.activity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(30,40,55,.12);
+}
+
+.activity-image {
+    height: 210px;
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-image span {
+    font-size: 3rem;
+}
+
+.activity-content {
+    padding: 22px;
+}
+
+.activity-number {
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.activity-content h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin: 7px 0;
+}
+
+.activity-content p {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-bottom: 18px;
+}
+
+.details-link {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: opacity .2s ease;
+}
+
+.details-link:hover {
+    opacity: .85;
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-content {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .page-header {
+        padding: 50px 0 35px;
+    }
+
+    .club-profile {
+        flex-direction: column;
+        text-align: center;
+        padding: 23px;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-image {
+        height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container nav-content">
+        <a href="index.html" class="brand">MY PORTFOLIO</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="clubs.html" class="active">Clubs</a>
+            <a href="programmes.html">Programmes</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">☾</button>
+        </div>
+    </div>
+</nav>
+
+<header class="page-header container">
+    <span class="eyebrow">Beyond the Classroom</span>
+    <h1>Clubs & Student Involvement</h1>
+    <p>
+        Exploring university life through club participation,
+        meaningful activities and experiences beyond academics.
+    </p>
+</header>
+
+<main class="container">
+
+    <!-- CLUB PROFILE -->
+    <section class="club-profile">
+        <img
+            src="kelab-madani-logo.webp"
+            alt="Kelab MADANI official logo"
+            class="club-logo"
+        >
+
+        <div class="club-info">
+            <h2>Kelab MADANI</h2>
+            <span class="club-tag">Club Membership</span>
+            <p>
+                A collection of my participation, programmes and
+                experiences as a member of Kelab MADANI.
+            </p>
+        </div>
+    </section>
+
+    <!-- ACTIVITY CATALOGUE -->
+    <section class="activities-section">
+        <div class="section-heading">
+            <h2>Activities & Programmes</h2>
+            <p>Explore the meetings, programmes and activities I have joined.</p>
+        </div>
+
+        <div class="activity-grid">
+
+            <!-- FIRST ACTIVITY -->
+            <article class="activity-card">
+                <div class="activity-image">
+                    <span>📸</span>
+                </div>
+
+                <div class="activity-content">
+                    <span class="activity-number">ACTIVITY 01</span>
+                    <h3>First Club Activity</h3>
+                    <p>
+                        A brief introduction to my first programme
+                        or meeting with Kelab MADANI.
+                    </p>
+
+                    <a href="kelab-madani-activity1.html" class="details-link">
+                        View Details →
+                    </a>
+                </div>
+            </article>
+
+            <!-- FUTURE ACTIVITY PLACEHOLDER -->
+            <article class="activity-card">
+                <div class="activity-image">
+                    <span>＋</span>
+                </div>
+
+                <div class="activity-content">
+                    <span class="activity-number">ACTIVITY 02</span>
+                    <h3>More Activities Coming Soon</h3>
+                    <p>
+                        This space is reserved for my next Kelab MADANI
+                        meeting or programme.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Academic Portfolio | Clubs & Student Involvement
+    </div>
+</footer>
+
+<script>
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+
+    if (currentTheme === "dark") {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+    } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+    }
+}
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+}
+</script>
+
+</body>
+</html>
