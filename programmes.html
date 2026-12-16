@@ -165,10 +165,10 @@ a {
     box-shadow: 0 15px 35px rgba(30,40,55,.12);
 }
 
-/* IMAGE PLACEHOLDER */
+/* EVENT IMAGE */
 
 .event-image {
-    height: 245px;
+    height: 360px;
     background: var(--surface-alt);
     display: flex;
     align-items: center;
@@ -177,6 +177,17 @@ a {
     gap: 10px;
     color: var(--muted);
     border-bottom: 1px solid var(--border);
+    overflow: hidden;
+}
+
+/* FYWC POSTER */
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 8px;
 }
 
 .event-image .icon {
@@ -274,7 +285,7 @@ footer {
     }
 
     .event-image {
-        height: 220px;
+        height: 340px;
     }
 }
 </style>
@@ -331,11 +342,10 @@ footer {
             <!-- EVENT 01: FYWC -->
             <article class="event-card">
 
-                <!-- MAIN PHOTO PLACEHOLDER -->
+                <!-- FYWC EVENT POSTER -->
                 <div class="event-image">
-                    <span class="icon">📸</span>
-                    <span>EVENT PHOTOGRAPH</span>
-                    <span>Image will be added later</span>
+                    <img src="fywc-poster.webp"
+                         alt="First Year Welcoming Camp 2026 Event Poster">
                 </div>
 
                 <div class="event-content">
@@ -422,4 +432,3 @@ if (savedTheme === "dark") {
 
 </body>
 </html>
-
