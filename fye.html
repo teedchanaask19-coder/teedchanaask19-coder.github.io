@@ -1,260 +1,571 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>First Year Experience 2026 | E-Portfolio</title>
+<title>First Year Experience 2026 | Teedchanaa's E-Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
 
 <style>
+
+/* =========================================
+   1. FYE PAGE COLOUR THEME
+========================================= */
+
 :root {
-    --navy: #1a0b2e;
-    --gold: #d4af37;
-    --ivory: #fffdf7;
-    --card-bg: #ffffff;
-    --text-dark: #241b2f;
-    --text-muted: #77717d;
-    --border: #eee7dc;
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-alt: #efeee9;
+    --text: #282b32;
+    --muted: #777a82;
+    --primary: #243b53;
+    --accent: #b68c62;
+    --border: #e7e3dc;
+    --shadow: 0 10px 35px rgba(30,40,55,.06);
 }
 
+[data-theme="dark"] {
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
+    --text: #f2f0eb;
+    --muted: #b2b7c1;
+    --primary: #d7b58b;
+    --accent: #d7b58b;
+    --border: #354050;
+    --shadow: 0 10px 35px rgba(0,0,0,.18);
+}
+
+
+/* =========================================
+   2. GENERAL STYLING
+========================================= */
+
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    margin: 0;
     font-family: 'DM Sans', sans-serif;
-    background: var(--ivory);
-    color: var(--text-dark);
-    line-height: 1.7;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    transition: background-color .3s ease, color .3s ease;
 }
 
 .container {
-    width: 90%;
-    max-width: 1100px;
+    width: min(900px, 90%);
     margin: auto;
+    padding: 45px 0 60px;
 }
 
-/* HEADER */
-header {
-    background: var(--navy);
-    color: white;
-    padding: 65px 20px;
-    text-align: center;
-}
-
-header .subtitle {
-    color: var(--gold);
-    letter-spacing: 3px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-
-header h1 {
+h1, h2, h3 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 5vw, 48px);
-    margin-bottom: 12px;
+    color: var(--primary);
 }
 
-header p {
-    color: #e5dfe9;
+p {
+    color: var(--muted);
 }
 
-/* MAIN CONTENT */
-main {
-    padding: 55px 0;
-}
 
-.back-link {
+/* =========================================
+   3. BACK BUTTON
+========================================= */
+
+.back-btn {
     display: inline-block;
-    color: var(--navy);
+    padding: 10px 20px;
+    background: var(--primary);
+    color: var(--bg);
     text-decoration: none;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: .3s ease;
+    margin-bottom: 30px;
+}
+
+.back-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   4. PAGE HEADER
+========================================= */
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: .8rem;
     font-weight: 700;
-    margin-bottom: 35px;
+    margin-bottom: 10px;
 }
 
-.back-link:hover {
-    color: var(--gold);
+.page-header h1 {
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin: 0 0 15px;
+    letter-spacing: -1px;
 }
 
-.section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    color: var(--navy);
-    margin-bottom: 20px;
+.page-header p {
+    font-size: 1rem;
+    max-width: 680px;
+    margin: 0;
 }
 
-.description {
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 15px;
-    border: 1px solid var(--border);
-    margin-bottom: 45px;
-}
 
-.description p {
-    color: var(--text-muted);
-    margin-bottom: 15px;
-}
+/* =========================================
+   5. FYE POSTER
+========================================= */
 
-.info {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin-top: 20px;
-}
-
-.info div {
-    color: var(--text-dark);
-}
-
-.info strong {
-    color: var(--navy);
-}
-
-/* PHOTO GALLERY */
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-}
-
-.gallery-item {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: 0 5px 18px rgba(26, 11, 46, 0.06);
-}
-
-.gallery-item img {
+.poster-box {
     width: 100%;
-    height: 280px;
+    margin: 35px auto 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+.poster-box img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   6. PROGRAMME DETAILS
+========================================= */
+
+.details-section {
+    margin: 45px 0;
+}
+
+.details-section h2 {
+    font-size: 2rem;
+    margin-bottom: 22px;
+}
+
+.details-card {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.detail-item {
+    padding: 17px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.detail-item strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 5px;
+    font-size: .9rem;
+}
+
+.detail-item p {
+    margin: 0;
+    font-size: .95rem;
+}
+
+
+/* =========================================
+   7. MY INVOLVEMENT
+========================================= */
+
+.involvement-section {
+    margin: 55px 0;
+}
+
+.involvement-section h2 {
+    font-size: 2rem;
+    margin-bottom: 22px;
+}
+
+.description-box {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.description-box p {
+    margin: 0;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   8. PROGRAMME PHOTO GALLERY
+========================================= */
+
+.programme-gallery {
+    margin: 55px 0;
+}
+
+.programme-gallery h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.programme-gallery > p {
+    margin-bottom: 25px;
+}
+
+.main-photo {
+    width: 100%;
+    height: 420px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface-alt);
+}
+
+.main-photo img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease;
 }
 
-.gallery-item:hover img {
-    transform: scale(1.04);
+.additional-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
 }
 
-.gallery-caption {
-    padding: 15px;
-    color: var(--text-muted);
-    font-size: 14px;
+.additional-photos img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    cursor: pointer;
+    transition: transform .3s ease;
 }
 
-/* FOOTER */
+.additional-photos img:hover {
+    transform: scale(1.03);
+}
+
+
+/* =========================================
+   9. FOOTER
+========================================= */
+
 footer {
-    background: var(--navy);
-    color: #e5dfe9;
     text-align: center;
-    padding: 25px;
-    margin-top: 40px;
-    font-size: 13px;
+    padding: 25px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .85rem;
+    background: var(--bg);
 }
 
-/* MOBILE */
-@media (max-width: 650px) {
-    .gallery {
+
+/* =========================================
+   10. DARK MODE
+========================================= */
+
+[data-theme="dark"] body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3 {
+    color: var(--primary);
+}
+
+[data-theme="dark"] .details-card,
+[data-theme="dark"] .description-box {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .detail-item {
+    background: var(--surface-alt);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .detail-item strong {
+    color: var(--primary);
+}
+
+[data-theme="dark"] footer {
+    background: var(--bg);
+    border-color: var(--border);
+}
+
+
+/* =========================================
+   11. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 90%;
+        padding-top: 25px;
+    }
+
+    .page-header h1 {
+        font-size: 2.3rem;
+    }
+
+    .poster-box {
+        margin: 25px auto 35px;
+    }
+
+    .details-card {
+        padding: 20px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .description-box {
+        padding: 20px;
+    }
+
+    .main-photo {
+        height: 280px;
+    }
+
+    .additional-photos {
         grid-template-columns: 1fr;
     }
 
-    .gallery-item img {
-        height: 240px;
+    .additional-photos img {
+        height: 230px;
     }
 
-    .description {
-        padding: 22px;
+    .details-section h2,
+    .involvement-section h2,
+    .programme-gallery h2 {
+        font-size: 1.7rem;
     }
 }
+
 </style>
 </head>
 
+
 <body>
 
-<header>
-    <div class="subtitle">PROGRAMMES & EVENTS</div>
-    <h1>First Year Experience 2026</h1>
-    <p>A meaningful beginning to university life at UTM</p>
-</header>
+<main class="container">
 
-    <a href="programmes.html" class="back-link">
+    <!-- BACK BUTTON -->
+
+    <a href="programmes.html" class="back-btn">
         ← Back to Programmes & Events
     </a>
 
-    <section class="description">
-        <h2 class="section-title">About the Programme</h2>
 
-        <p>
-            Glad to have been part of First-Year Experience (FYE)
-            2026 on 21–22 November at Universiti Teknologi Malaysia
-            (UTM)! It was a fun and meaningful two-day experience
-            filled with interactive activities, explorace, new
-            friendships, and valuable insights into university life
-            and the Faculty of Computing.
-        </p>
+    <!-- PAGE HEADER -->
 
-        <p>
-            Thank you to PERSAKA UTM and everyone involved in making
-            this programme memorable! Looking forward to this new
-            chapter and the experiences ahead.
-        </p>
+    <header class="page-header">
 
-        <div class="info">
-            <div><strong>Programme:</strong> First Year Experience 2026</div>
-            <div><strong>Date:</strong> 21–22 November 2026</div>
-            <div><strong>Organiser:</strong> PERSAKA UTM</div>
-            <div><strong>Status:</strong> Completed</div>
+        <div class="eyebrow">
+            Programmes & Events
         </div>
+
+        <h1>First Year Experience 2026</h1>
+
+        <p>
+            A memorable journey of connection, exploration and
+            new beginnings at Universiti Teknologi Malaysia.
+        </p>
+
+    </header>
+
+
+    <!-- FYE POSTER -->
+
+    <div class="poster-box">
+
+        <img
+            src="images/fye-poster.jpg"
+            alt="First Year Experience 2026 Programme Poster">
+
+    </div>
+
+
+    <!-- PROGRAMME DETAILS -->
+
+    <section class="details-section">
+
+        <h2>Programme Details</h2>
+
+        <div class="details-card">
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <strong>Programme Name</strong>
+                    <p>First Year Experience 2026 (FYE)</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Date</strong>
+                    <p>21–22 November 2026</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Organiser</strong>
+                    <p>PERSAKA UTM</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Category</strong>
+                    <p>Compulsory to All First-Year Students</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Institution</strong>
+                    <p>Universiti Teknologi Malaysia (UTM)</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Status</strong>
+                    <p>Completed</p>
+                </div>
+
+            </div>
+
+        </div>
+
     </section>
 
-    <section>
-        <h2 class="section-title">Programme Gallery</h2>
 
-        <div class="gallery">
+    <!-- MY INVOLVEMENT -->
 
-            <div class="gallery-item">
-                <img src="images/fye-photo1.jpg.jpeg"
-                     alt="First Year Experience photo 1">
-                <div class="gallery-caption">
-                    First Year Experience 2026
-                </div>
-            </div>
+    <section class="involvement-section">
 
-            <div class="gallery-item">
-                <img src="images/fye-photo2.jpg.jpeg"
-                     alt="First Year Experience photo 2">
-                <div class="gallery-caption">
-                    Activities and Experiences
-                </div>
-            </div>
+        <h2>My Involvement</h2>
 
-            <div class="gallery-item">
-                <img src="images/fye-photo3.jpg.jpeg"
-                     alt="First Year Experience photo 3">
-                <div class="gallery-caption">
-                    Memorable Moments
-                </div>
-            </div>
+        <div class="description-box">
+
+            <p>
+                I was glad to participate in the First Year Experience
+                (FYE) 2026 programme held on 21 and 22 November 2026
+                at Universiti Teknologi Malaysia. Throughout the
+                programme, I took part in various interactive
+                activities, including an explorace that encouraged
+                teamwork, communication and active participation.
+                It was also a wonderful opportunity to meet new
+                friends, strengthen connections with fellow students
+                and gain valuable insights into university life and
+                the Faculty of Computing. Overall, the programme
+                gave me meaningful experiences and memorable moments
+                as I began my university journey. I would like to
+                express my appreciation to PERSAKA UTM for organising
+                this programme.
+            </p>
 
         </div>
+
+    </section>
+
+
+    <!-- PROGRAMME PHOTO GALLERY -->
+
+    <section class="programme-gallery">
+
+        <h2>Programme Highlights</h2>
+
+        <p>
+            A collection of memorable moments and experiences
+            from First Year Experience 2026.
+        </p>
+
+
+        <!-- MAIN PHOTO -->
+
+        <div class="main-photo">
+
+            <img
+                src="images/fye-photo1.jpg.jpeg"
+                alt="First Year Experience 2026 main programme highlight">
+
+        </div>
+
+
+        <!-- ADDITIONAL PHOTOS -->
+
+        <div class="additional-photos">
+
+            <img
+                src="images/fye-photo2.jpg.jpeg"
+                alt="First Year Experience 2026 activity">
+
+            <img
+                src="images/fye-photo3.jpg.jpeg"
+                alt="First Year Experience 2026 memorable moment">
+
+        </div>
+
     </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
-    © 2026 Teedchanaa's E-Portfolio | First Year Experience 2026
+    © 2026 Teedchanaa Sugumaran. Academic E-Portfolio
 </footer>
+
 
 </body>
 </html>
-```
