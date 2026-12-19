@@ -404,7 +404,8 @@ section {
     }
 
     .additional-photos img {
-        height: 150px;
+        height: auto;
+        object-fit: contain;
     }
 }
 
@@ -469,6 +470,7 @@ section {
     }
 }
 
+
 /* =========================================
    15. CLUBS & STUDENT INVOLVEMENT
 ========================================= */
@@ -518,6 +520,7 @@ section {
     font-weight: 600;
 }
 
+
 /* ACTIVITY SECTION */
 
 .activities-section {
@@ -536,6 +539,7 @@ section {
     color: var(--text-muted);
 }
 
+
 /* ACTIVITY CARD GRID */
 
 .activity-grid {
@@ -543,6 +547,7 @@ section {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
 }
+
 
 /* ACTIVITY CARD */
 
@@ -560,6 +565,7 @@ section {
     transform: translateY(-5px);
     box-shadow: 0 14px 30px rgba(20, 10, 35, 0.12);
 }
+
 
 /* MAIN ACTIVITY PHOTO */
 
@@ -581,6 +587,7 @@ section {
 .activity-card:hover .activity-image img {
     transform: scale(1.04);
 }
+
 
 /* ACTIVITY CARD CONTENT */
 
@@ -606,6 +613,7 @@ section {
     margin-bottom: 18px;
 }
 
+
 /* VIEW DETAILS BUTTON */
 
 .details-link {
@@ -626,6 +634,7 @@ section {
     color: var(--navy);
     border-color: var(--champagne);
 }
+
 
 /* ACTIVITY DETAILS GALLERY - TWO PHOTOS */
 
@@ -650,6 +659,7 @@ section {
     transform: scale(1.02);
 }
 
+
 /* DARK MODE */
 
 [data-theme="dark"] .club-info h2,
@@ -662,6 +672,7 @@ section {
     color: var(--champagne);
     background: rgba(255, 215, 0, 0.12);
 }
+
 
 /* MOBILE RESPONSIVE */
 
@@ -699,6 +710,7 @@ section {
         height: 230px;
     }
 }
+
 
 /* =========================================
    16. FYE - FIRST YEAR EXPERIENCE 2026
@@ -835,7 +847,8 @@ section {
     border-radius: 16px;
 }
 
-/* ADDITIONAL PHOTOS - PHOTO 2 AND PHOTO 3 */
+
+/* ADDITIONAL PHOTOS - PHOTO 2, PHOTO 3 AND NEW PHOTOS */
 
 .fye-gallery .additional-photos {
     display: grid;
@@ -855,20 +868,10 @@ section {
     transition: transform 0.3s ease;
 }
 
-/* PHOTO 2 - DISPLAY FULL IMAGE */
-
-.fye-gallery .additional-photos img:first-child {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: center;
-}
-
-/* PHOTO HOVER EFFECT */
-
 .fye-gallery .additional-photos img:hover {
     transform: scale(1.03);
 }
+
 
 /* FYE DARK MODE */
 
@@ -914,5 +917,6 @@ section {
 
     .fye-gallery .additional-photos img {
         height: auto;
+        object-fit: contain;
     }
 }
