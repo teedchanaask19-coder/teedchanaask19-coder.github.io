@@ -796,7 +796,9 @@ section {
 }
 
 
-/* FYE PHOTO GALLERY */
+/* =========================================
+   FYE PHOTO GALLERY - FULL IMAGE DISPLAY
+========================================= */
 
 .fye-gallery {
     margin: 50px 0;
@@ -813,34 +815,43 @@ section {
     margin-bottom: 22px;
 }
 
+
+/* MAIN PHOTO - PHOTO 1 */
+
 .fye-gallery .main-photo {
     width: 100%;
-    height: 420px;
+    height: auto;
     margin-bottom: 18px;
     overflow: hidden;
     border-radius: 16px;
-    background: var(--border-color);
+    background: var(--card-bg);
 }
 
 .fye-gallery .main-photo img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     display: block;
+    border-radius: 16px;
 }
+
+
+/* ADDITIONAL PHOTOS - PHOTO 2 AND PHOTO 3 */
 
 .fye-gallery .additional-photos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 15px;
 }
 
 .fye-gallery .additional-photos img {
     width: 100%;
-    height: 250px;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
+    display: block;
     border-radius: 12px;
-    background: var(--border-color);
+    background: var(--card-bg);
     cursor: pointer;
     transition: transform 0.3s ease;
 }
@@ -885,7 +896,7 @@ section {
     }
 
     .fye-gallery .main-photo {
-        height: 280px;
+        height: auto;
     }
 
     .fye-gallery .additional-photos {
@@ -893,6 +904,6 @@ section {
     }
 
     .fye-gallery .additional-photos img {
-        height: 230px;
+        height: auto;
     }
 }
