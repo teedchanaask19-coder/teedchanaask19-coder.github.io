@@ -835,7 +835,6 @@ section {
     border-radius: 16px;
 }
 
-
 /* ADDITIONAL PHOTOS - PHOTO 2 AND PHOTO 3 */
 
 .fye-gallery .additional-photos {
@@ -856,10 +855,20 @@ section {
     transition: transform 0.3s ease;
 }
 
+/* PHOTO 2 - DISPLAY FULL IMAGE */
+
+.fye-gallery .additional-photos img:first-child {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* PHOTO HOVER EFFECT */
+
 .fye-gallery .additional-photos img:hover {
     transform: scale(1.03);
 }
-
 
 /* FYE DARK MODE */
 
