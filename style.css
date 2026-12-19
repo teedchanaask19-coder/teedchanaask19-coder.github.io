@@ -699,3 +699,200 @@ section {
         height: 230px;
     }
 }
+
+/* =========================================
+   16. FYE - FIRST YEAR EXPERIENCE 2026
+========================================= */
+
+
+/* FYE POSTER */
+
+.poster-box {
+    width: 100%;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.poster-box img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* FYE DETAILS CARD */
+
+.fye-details {
+    margin: 35px 0;
+    padding: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(20, 10, 35, 0.06);
+}
+
+.fye-details h2 {
+    color: var(--navy);
+    margin-bottom: 22px;
+}
+
+.fye-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.fye-detail-item {
+    padding: 15px;
+    background: var(--ivory);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.fye-detail-item strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.fye-detail-item p {
+    color: var(--text-muted);
+    margin: 0;
+}
+
+
+/* FYE MY INVOLVEMENT SECTION */
+
+.fye-involvement {
+    margin: 45px 0;
+    padding: 28px;
+    background: var(--card-bg);
+    border-left: 4px solid var(--champagne);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(20, 10, 35, 0.05);
+}
+
+.fye-involvement h2 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.fye-involvement p {
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+
+/* FYE PHOTO GALLERY */
+
+.fye-gallery {
+    margin: 50px 0;
+}
+
+.fye-gallery h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.fye-gallery p {
+    color: var(--text-muted);
+    margin-bottom: 22px;
+}
+
+.fye-gallery .main-photo {
+    width: 100%;
+    height: 420px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--border-color);
+}
+
+.fye-gallery .main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.fye-gallery .additional-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.fye-gallery .additional-photos img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--border-color);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.fye-gallery .additional-photos img:hover {
+    transform: scale(1.03);
+}
+
+
+/* FYE DARK MODE */
+
+[data-theme="dark"] .fye-details h2,
+[data-theme="dark"] .fye-involvement h2,
+[data-theme="dark"] .fye-gallery h2 {
+    color: var(--champagne);
+}
+
+[data-theme="dark"] .fye-detail-item strong {
+    color: var(--champagne);
+}
+
+
+/* FYE MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .poster-box img {
+        max-width: 100%;
+    }
+
+    .fye-details {
+        padding: 20px;
+    }
+
+    .fye-details-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .fye-involvement {
+        padding: 20px;
+    }
+
+    .fye-gallery .main-photo {
+        height: 280px;
+    }
+
+    .fye-gallery .additional-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .fye-gallery .additional-photos img {
+        height: 230px;
+    }
+}
