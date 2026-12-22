@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================================
+   1. LIGHT MODE
+========================================= */
+
 :root {
     --bg: #f7f6f2;
     --surface: #ffffff;
@@ -20,8 +26,23 @@
     --primary: #243b53;
     --accent: #b68c62;
     --border: #e7e3dc;
+
     --shadow: 0 10px 35px rgba(30,40,55,.06);
+    --gold-border: rgba(182,140,98,.48);
+    --gold-hover: #b68c62;
+    --star-colour: #b68c62;
+    --star-opacity: .48;
+
+    --hero-bg: rgba(255,255,255,.94);
+    --nav-bg: rgba(247,246,242,.94);
+
+    --floating-shadow: 0 18px 45px rgba(36,59,83,.10);
+    --hover-shadow: 0 20px 45px rgba(182,140,98,.20);
 }
+
+/* =========================================
+   2. DARK MODE
+========================================= */
 
 [data-theme="dark"] {
     --bg: #151a23;
@@ -32,13 +53,29 @@
     --primary: #d7b58b;
     --accent: #d7b58b;
     --border: #354050;
+
     --shadow: 0 10px 35px rgba(0,0,0,.18);
+    --gold-border: rgba(215,181,139,.40);
+    --gold-hover: #e6c28d;
+    --star-colour: #e6c28d;
+    --star-opacity: .75;
+
+    --hero-bg: rgba(32,39,53,.96);
+    --nav-bg: rgba(21,26,35,.95);
+
+    --floating-shadow: 0 18px 45px rgba(0,0,0,.32);
+    --hover-shadow: 0 20px 45px rgba(215,181,139,.16);
 }
+
+/* =========================================
+   3. GENERAL SETTINGS
+========================================= */
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -46,6 +83,8 @@ body {
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     line-height: 1.7;
+    isolation: isolate;
+    transition: background .3s, color .3s;
 }
 
 a {
@@ -54,22 +93,120 @@ a {
 }
 
 .container {
-    width: min(1100px, 90%);
+    width: min(1040px, 90%);
     margin: auto;
 }
 
-/* NAVIGATION */
+/* =========================================
+   4. ANIMATED STAR BACKGROUND
+========================================= */
+
+.star-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star-layer {
+    position: absolute;
+    inset: -40px;
+    color: var(--star-colour);
+    opacity: var(--star-opacity);
+    transition: color .4s, opacity .4s;
+}
+
+.star-layer-one {
+    background-image:
+        radial-gradient(circle at 12% 18%, currentColor 1.5px, transparent 2px),
+        radial-gradient(circle at 31% 42%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 56% 12%, currentColor 1.5px, transparent 2px),
+        radial-gradient(circle at 74% 67%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 89% 28%, currentColor 1.5px, transparent 2px),
+        radial-gradient(circle at 18% 82%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 43% 71%, currentColor 1.5px, transparent 2px),
+        radial-gradient(circle at 91% 91%, currentColor 1px, transparent 1.8px);
+
+    background-size: 430px 370px;
+    animation: driftStars 55s ease-in-out infinite alternate;
+}
+
+.star-layer-two {
+    background-image:
+        radial-gradient(circle at 20% 30%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 60% 75%, currentColor 1.2px, transparent 2px),
+        radial-gradient(circle at 85% 45%, currentColor 1px, transparent 1.8px);
+
+    background-size: 310px 290px;
+    animation: driftStars 75s ease-in-out infinite alternate-reverse;
+    opacity: .35;
+}
+
+[data-theme="dark"] .star-layer-two {
+    color: #ffffff;
+    opacity: .38;
+}
+
+@keyframes driftStars {
+    from {
+        transform: translate(0,0);
+    }
+
+    to {
+        transform: translate(30px,-35px);
+    }
+}
+
+/* Small four-point stars */
+
+.star-sparkle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    color: var(--star-colour);
+    background: currentColor;
+
+    clip-path: polygon(
+        50% 0%, 60% 40%, 100% 50%,
+        60% 60%, 50% 100%, 40% 60%,
+        0% 50%, 40% 40%
+    );
+
+    animation: twinkle 5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .25;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: .8;
+        transform: scale(1.15);
+    }
+}
+
+/* =========================================
+   5. NAVIGATION
+========================================= */
 
 .navbar {
-    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--border);
 }
 
 .nav-inner {
-    min-height: 75px;
+    min-height: 76px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
 }
 
 .logo {
@@ -83,21 +220,98 @@ a {
     color: var(--accent);
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
 .back-link {
     color: var(--muted);
     font-size: .88rem;
     font-weight: 600;
+    transition: color .2s;
 }
 
 .back-link:hover {
     color: var(--accent);
 }
 
-/* HEADER */
+/* Theme switch */
+
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: var(--surface-alt);
+    border: 1px solid var(--gold-border);
+    border-radius: 30px;
+    transition: background .3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: var(--accent);
+    border-radius: 50%;
+    transition: transform .3s;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(18px);
+}
+
+.switch input:focus-visible + .slider {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   6. FLOATING PAGE HEADER
+========================================= */
 
 .page-header {
-    padding: 75px 0 55px;
+    padding: 60px 0 40px;
     text-align: center;
+}
+
+.page-header .container {
+    padding: clamp(30px, 5vw, 55px);
+    background: var(--hero-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 24px;
+    box-shadow: var(--floating-shadow);
+    backdrop-filter: blur(12px);
+    animation: appear .8s ease both;
 }
 
 .eyebrow {
@@ -122,10 +336,12 @@ a {
     color: var(--muted);
 }
 
-/* EVENT CATALOGUE */
+/* =========================================
+   7. EVENT CATALOGUE
+========================================= */
 
 .catalogue {
-    padding: 15px 0 100px;
+    padding: 15px 0 80px;
 }
 
 .catalogue-heading {
@@ -146,25 +362,38 @@ a {
 
 .event-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0,1fr));
     gap: 28px;
 }
 
+/* =========================================
+   8. FLOATING EVENT CARDS
+========================================= */
+
 .event-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
     overflow: hidden;
     box-shadow: var(--shadow);
-    transition: transform .25s, box-shadow .25s;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
 }
 
-.event-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 15px 35px rgba(30,40,55,.12);
+@media (hover: hover) {
+    .event-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold-hover);
+        box-shadow: var(--hover-shadow);
+    }
 }
 
-/* EVENT IMAGE */
+/* =========================================
+   9. EVENT IMAGE
+========================================= */
 
 .event-image {
     height: 360px;
@@ -175,7 +404,7 @@ a {
     flex-direction: column;
     gap: 10px;
     color: var(--muted);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-border);
     overflow: hidden;
 }
 
@@ -187,7 +416,9 @@ a {
     padding: 8px;
 }
 
-/* CARD CONTENT */
+/* =========================================
+   10. CARD CONTENT
+========================================= */
 
 .event-content {
     padding: 25px;
@@ -244,14 +475,17 @@ a {
     color: var(--accent);
     font-size: .87rem;
     font-weight: 700;
-    transition: opacity .2s;
+    transition: transform .2s, opacity .2s;
 }
 
 .event-details:hover {
     opacity: .7;
+    transform: translateX(4px);
 }
 
-/* FOOTER */
+/* =========================================
+   11. FOOTER
+========================================= */
 
 footer {
     border-top: 1px solid var(--border);
@@ -261,7 +495,43 @@ footer {
     font-size: .8rem;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   12. ANIMATION
+========================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll reveal */
+
+.reveal-ready {
+    opacity: 0;
+    transform: translateY(22px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.reveal-ready.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
 
 @media(max-width: 700px) {
     .event-grid {
@@ -269,17 +539,79 @@ footer {
     }
 
     .page-header {
-        padding: 55px 0 40px;
+        padding: 35px 0 25px;
+    }
+
+    .page-header .container {
+        padding: 30px 20px;
+        border-radius: 18px;
     }
 
     .event-image {
         height: 340px;
     }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .back-link {
+        font-size: .75rem;
+    }
+
+    .theme-switch-wrapper span:first-child {
+        display: none;
+    }
+
+    .event-content {
+        padding: 20px;
+    }
 }
+
+/* Accessibility: reduce motion */
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal-ready {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- ANIMATED BACKGROUND -->
+
+<div class="star-background" aria-hidden="true">
+
+    <div class="star-layer star-layer-one"></div>
+    <div class="star-layer star-layer-two"></div>
+
+    <span class="star-sparkle"
+          style="top:15%; left:7%; animation-delay:1s;"></span>
+
+    <span class="star-sparkle"
+          style="top:28%; left:91%; animation-delay:2s;"></span>
+
+    <span class="star-sparkle"
+          style="top:68%; left:4%;"></span>
+
+    <span class="star-sparkle"
+          style="top:82%; left:94%; animation-delay:3s;"></span>
+
+    <span class="star-sparkle"
+          style="top:93%; left:28%; animation-delay:1.5s;"></span>
+
+</div>
 
 <!-- NAVIGATION -->
 
@@ -290,9 +622,26 @@ footer {
             T<span>.</span>S
         </a>
 
-        <a href="index.html" class="back-link">
-            ← Back to Main Page
-        </a>
+        <div class="nav-actions">
+
+            <a href="index.html" class="back-link">
+                ← Back to Main Page
+            </a>
+
+            <div class="theme-switch-wrapper">
+
+                <span>Dark Mode</span>
+
+                <label class="switch">
+                    <input type="checkbox"
+                           id="theme-toggle"
+                           aria-label="Dark mode">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+        </div>
 
     </div>
 </nav>
@@ -302,7 +651,9 @@ footer {
 <header class="page-header">
     <div class="container">
 
-        <div class="eyebrow">05 / Personal Development</div>
+        <div class="eyebrow">
+            05 / Personal Development
+        </div>
 
         <h1>Programmes & Events</h1>
 
@@ -342,6 +693,7 @@ footer {
                 <div class="event-content">
 
                     <div class="event-meta">
+
                         <span class="event-category">
                             UNIVERSITY ENGAGEMENT
                         </span>
@@ -349,6 +701,7 @@ footer {
                         <span class="event-status">
                             Completed
                         </span>
+
                     </div>
 
                     <h3>First Year Welcoming Camp 2026 (FYWC)</h3>
@@ -383,6 +736,7 @@ footer {
                 <div class="event-content">
 
                     <div class="event-meta">
+
                         <span class="event-category">
                             UNIVERSITY ENGAGEMENT
                         </span>
@@ -390,6 +744,7 @@ footer {
                         <span class="event-status">
                             Completed
                         </span>
+
                     </div>
 
                     <h3>First Year Experience 2026</h3>
@@ -429,14 +784,85 @@ footer {
     </div>
 </footer>
 
-<!-- DARK MODE -->
+<!-- JAVASCRIPT -->
 
 <script>
+
+// DARK / LIGHT MODE
+
+const themeToggle = document.getElementById("theme-toggle");
+
 const savedTheme = localStorage.getItem("portfolio-theme");
 
 if (savedTheme === "dark") {
+
     document.documentElement.setAttribute("data-theme", "dark");
+    themeToggle.checked = true;
+
+} else {
+
+    document.documentElement.removeAttribute("data-theme");
+    themeToggle.checked = false;
+
 }
+
+themeToggle.addEventListener("change", function () {
+
+    if (themeToggle.checked) {
+
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+
+    } else {
+
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+
+    }
+
+});
+
+// GENTLE SCROLL REVEAL
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if ("IntersectionObserver" in window && !reduceMotion) {
+
+    const revealElements = document.querySelectorAll(
+        ".catalogue-heading, .event-card"
+    );
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.08
+        }
+    );
+
+    revealElements.forEach(element => {
+
+        element.classList.add("reveal-ready");
+        revealObserver.observe(element);
+
+    });
+
+}
+
 </script>
 
 </body>
