@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,7 +38,6 @@
     --floating-shadow: 0 18px 45px rgba(36, 59, 83, 0.10);
     --hover-shadow: 0 20px 45px rgba(182, 140, 98, 0.20);
 
-    /* NEW: Centred portfolio background */
     --page-width: 1040px;
     --page-bg: rgba(255, 255, 255, 0.65);
     --outer-bg: #e9e7e1;
@@ -68,7 +68,6 @@
     --floating-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
     --hover-shadow: 0 20px 45px rgba(215, 181, 139, 0.16);
 
-    /* NEW: Dark mode centred background */
     --page-bg: rgba(32, 39, 53, 0.72);
     --outer-bg: #10151e;
     --page-border: rgba(215, 181, 139, 0.25);
@@ -199,8 +198,6 @@ section {
     }
 }
 
-/* Small decorative four-point stars */
-
 .star-sparkle {
     position: absolute;
     width: 12px;
@@ -306,8 +303,6 @@ section {
 .menu-btn {
     display: none;
 }
-
-/* Theme switch */
 
 .theme-switch-wrapper {
     display: flex;
@@ -908,8 +903,6 @@ footer {
     }
 }
 
-/* Scroll reveal */
-
 .reveal-ready {
     opacity: 0;
     transform: translateY(22px);
@@ -927,12 +920,6 @@ footer {
    16. NEW CENTRED FLOATING PAGE DESIGN
 ========================================= */
 
-/*
-   The outer background remains full screen.
-   The portfolio content stays in the middle.
-   Stars are visible around the left and right.
-*/
-
 main {
     position: relative;
     width: min(var(--page-width), 92%);
@@ -948,8 +935,6 @@ main {
         box-shadow .4s ease;
 }
 
-/* Keep every section inside the centred page */
-
 main .container {
     width: 88%;
     max-width: 900px;
@@ -957,22 +942,16 @@ main .container {
     margin-right: auto;
 }
 
-/* Keep the hero slightly wider than the other content */
-
 main .hero-grid {
     width: 92%;
     max-width: 940px;
 }
-
-/* Remove the full-width grey section backgrounds */
 
 main .section {
     background: transparent !important;
     border-top: 1px solid var(--page-border);
     padding: 65px 0;
 }
-
-/* Give the cards a subtle floating appearance */
 
 main .about-card,
 main .info-card,
@@ -983,8 +962,6 @@ main .talk-card,
 main .credentials-box {
     box-shadow: var(--shadow);
 }
-
-/* Decorative stars along the sides of the page */
 
 main::before,
 main::after {
@@ -1009,8 +986,6 @@ main::before {
 main::after {
     right: 15px;
 }
-
-/* Keep the navigation aligned with the centred page */
 
 .navbar .container {
     max-width: 1120px;
@@ -1134,8 +1109,6 @@ main::after {
     }
 }
 
-/* Accessibility: reduce motion */
-
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -1166,7 +1139,6 @@ main::after {
     <span class="star-sparkle" style="top:82%; left:94%;"></span>
     <span class="star-sparkle" style="top:93%; left:28%;"></span>
 
-    <!-- NEW: Additional floating stars -->
     <span class="star-sparkle" style="top:43%; left:9%; animation-delay:2s;"></span>
     <span class="star-sparkle" style="top:54%; left:93%; animation-delay:3s;"></span>
     <span class="star-sparkle" style="top:36%; left:3%; animation-delay:1s;"></span>
@@ -1188,10 +1160,7 @@ main::after {
             <li><a href="#education">Education</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#talks">Industry Talks</a></li>
-
-            <!-- NEW NAVIGATION LINK -->
             <li><a href="#credentials">Credentials & Learning</a></li>
-
             <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -1213,7 +1182,6 @@ main::after {
             </button>
 
         </div>
-
     </div>
 </nav>
 
@@ -1376,50 +1344,52 @@ main::after {
         <div class="skills-grid">
 
             <div class="skill-card">
-                <h3>Technical Foundation</h3>
+                <h3>Data Engineering Foundations</h3>
                 <p>
-                    Basic computer knowledge, introductory programming
-                    concepts and familiarity with digital tools.
+                    Developing an understanding of data engineering concepts,
+                    data systems, data workflows and the data engineering
+                    lifecycle.
                 </p>
             </div>
 
             <div class="skill-card">
-                <h3>Problem Solving</h3>
+                <h3>UI/UX Design & Prototyping</h3>
                 <p>
-                    Developing logical thinking, analytical skills
-                    and structured approaches to solving problems.
+                    Exploring user-centred design and developing interface
+                    prototypes, including management dashboards and financial
+                    reporting interfaces using Figma.
                 </p>
             </div>
 
             <div class="skill-card">
-                <h3>Communication</h3>
+                <h3>Data & Information Management</h3>
                 <p>
-                    Practising effective communication, collaboration
-                    and participation in group activities.
+                    Learning about data acquisition, data quality, information
+                    organisation, data governance and responsible data handling.
                 </p>
             </div>
 
             <div class="skill-card">
-                <h3>Teamwork</h3>
+                <h3>Programming Fundamentals</h3>
                 <p>
-                    Learning to share ideas, contribute to discussions
-                    and work towards common objectives.
+                    Strengthening programming knowledge, computational thinking
+                    and the ability to understand and develop logical solutions.
                 </p>
             </div>
 
             <div class="skill-card">
-                <h3>Continuous Learning</h3>
+                <h3>Analytical & Problem-Solving</h3>
                 <p>
-                    Exploring new concepts, improving existing knowledge
-                    and remaining open to new challenges.
+                    Applying logical thinking, exploring creative ideas and
+                    developing structured approaches to solve problems.
                 </p>
             </div>
 
             <div class="skill-card">
-                <h3>Areas of Interest</h3>
+                <h3>Communication & Collaboration</h3>
                 <p>
-                    Programming, data, technology, information
-                    organisation and digital innovation.
+                    Developing communication and teamwork through group projects,
+                    industry talks, presentations and university activities.
                 </p>
             </div>
 
@@ -1443,7 +1413,6 @@ main::after {
 
         <div class="portfolio-grid">
 
-            <!-- PROJECT 1 -->
             <article class="project-card">
                 <div class="project-top">
                     <span class="project-number">01</span>
@@ -1468,7 +1437,6 @@ main::after {
                 </div>
             </article>
 
-            <!-- PROJECT 2 -->
             <article class="project-card">
                 <div class="project-top">
                     <span class="project-number">02</span>
@@ -1492,7 +1460,6 @@ main::after {
                 </div>
             </article>
 
-            <!-- PROJECT 3 -->
             <article class="project-card">
                 <div class="project-top">
                     <span class="project-number">03</span>
@@ -1516,7 +1483,6 @@ main::after {
                 </div>
             </article>
 
-            <!-- PROJECT 4 -->
             <article class="project-card">
                 <div class="project-top">
                     <span class="project-number">04</span>
@@ -1639,7 +1605,6 @@ main::after {
 
         <div class="talk-grid">
 
-            <!-- CLUBS & STUDENT INVOLVEMENT -->
             <article class="talk-card">
 
                 <img src="club-activities.jpg"
@@ -1667,7 +1632,6 @@ main::after {
 
             </article>
 
-            <!-- PROGRAMMES & EVENTS -->
             <article class="talk-card">
 
                 <img src="programmes-events.jpg"
@@ -1757,10 +1721,8 @@ main::after {
 
 const themeToggle = document.getElementById("theme-toggle");
 
-// Check previously saved theme
 const savedTheme = localStorage.getItem("portfolio-theme");
 
-// Apply saved theme when page loads
 if (savedTheme === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
     themeToggle.checked = true;
@@ -1769,7 +1731,6 @@ if (savedTheme === "dark") {
     themeToggle.checked = false;
 }
 
-// Change theme when toggle is clicked
 themeToggle.addEventListener("change", function () {
 
     if (themeToggle.checked) {
