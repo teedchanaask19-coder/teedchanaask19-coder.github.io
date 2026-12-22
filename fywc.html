@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,43 +13,49 @@
 
 <style>
 
-/* =========================================
-   1. LIGHT MODE THEME
-========================================= */
+/* 1. LIGHT MODE THEME */
 
 :root {
-    --bg: #fffdf7;
+    --bg: #f7f6f2;
     --surface: #ffffff;
-    --surface-alt: #f5f0e5;
-    --text: #241b32;
-    --muted: #6e6876;
-    --primary: #1a0b2e;
-    --accent: #b58b35;
-    --border: #e2d3ad;
-    --star: #b58b35;
-    --shadow: 0 8px 25px rgba(26, 11, 46, .08);
+    --surface-alt: #efeee9;
+    --text: #282b32;
+    --muted: #777a82;
+    --primary: #243b53;
+    --accent: #b68c62;
+    --border: #e7e3dc;
+    --star: #b68c62;
+    --outer-bg: #e9e7e1;
+    --page-bg: rgba(255, 255, 255, .65);
+    --page-border: rgba(182, 140, 98, .25);
+    --shadow: 0 8px 25px rgba(36, 59, 83, .08);
+    --button-bg: #243b53;
+    --button-text: #ffffff;
+    color-scheme: light;
 }
 
-/* =========================================
-   2. DARK MODE THEME
-========================================= */
+/* 2. DARK MODE THEME */
 
 [data-theme="dark"] {
-    --bg: #12071f;
-    --surface: #221238;
-    --surface-alt: #302047;
-    --text: #fffdf7;
-    --muted: #c9bfd5;
-    --primary: #fff4d6;
-    --accent: #d4af37;
-    --border: #675332;
-    --star: #d4af37;
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
+    --text: #f2f0eb;
+    --muted: #b2b7c1;
+    --primary: #d7b58b;
+    --accent: #d7b58b;
+    --border: #354050;
+    --star: #d7b58b;
+    --outer-bg: #10151e;
+    --page-bg: rgba(32, 39, 53, .72);
+    --page-border: rgba(215, 181, 139, .25);
     --shadow: 0 8px 25px rgba(0, 0, 0, .25);
+    --button-bg: #d7b58b;
+    --button-text: #151a23;
+    color-scheme: dark;
 }
 
-/* =========================================
-   3. GENERAL SETTINGS
-========================================= */
+/* 3. GENERAL SETTINGS */
 
 * {
     box-sizing: border-box;
@@ -61,7 +68,7 @@ html {
 }
 
 body {
-    background: var(--bg);
+    background: var(--outer-bg);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     line-height: 1.75;
@@ -72,13 +79,17 @@ body {
 .container {
     position: relative;
     z-index: 1;
-    width: min(900px, 90%);
-    margin: auto;
+    width: min(1040px, 94%);
+    margin: 28px auto;
+    padding: 0 32px 32px;
+    background: var(--page-bg);
+    border: 1px solid var(--page-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    transition: background .3s ease, border-color .3s ease;
 }
 
-/* =========================================
-   4. FLOATING STARS BACKGROUND
-========================================= */
+/* 4. FLOATING STARS BACKGROUND */
 
 .stars {
     position: fixed;
@@ -148,16 +159,16 @@ body {
     }
 }
 
-/* =========================================
-   5. BACK BUTTON AND THEME BUTTON
-========================================= */
+/* 5. BACK BUTTON AND THEME BUTTON */
 
 .page-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin: 30px 0;
+    margin: 24px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
 }
 
 .back-btn,
@@ -165,7 +176,7 @@ body {
     display: inline-block;
     padding: 10px 17px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 30px;
     background: var(--surface);
     color: var(--primary);
     font-family: 'DM Sans', sans-serif;
@@ -183,27 +194,30 @@ body {
     transform: translateY(-2px);
 }
 
-/* =========================================
-   6. PROGRAMME HEADER
-========================================= */
+/* 6. PROGRAMME HEADER */
 
 .programme-header {
     background: var(--surface);
     border: 1px solid var(--border);
     border-top: 4px solid var(--accent);
     border-radius: 18px;
-    padding: 35px;
+    padding: 40px 35px;
     text-align: center;
     box-shadow: var(--shadow);
 }
 
 .eyebrow {
+    display: inline-block;
     color: var(--accent);
+    background: var(--surface-alt);
+    border: 1px solid var(--page-border);
+    border-radius: 30px;
+    padding: 6px 16px;
+    margin-bottom: 15px;
     font-size: .75rem;
     font-weight: 700;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    margin-bottom: 10px;
 }
 
 h1, h2, h3 {
@@ -222,9 +236,7 @@ h1 {
     max-width: 650px;
 }
 
-/* =========================================
-   7. SECTION AND CONTENT CARDS
-========================================= */
+/* 7. SECTION AND CONTENT CARDS */
 
 .section {
     margin-top: 30px;
@@ -244,6 +256,7 @@ h2 {
     border-radius: 16px;
     padding: 25px;
     box-shadow: var(--shadow);
+    transition: background .3s ease, border-color .3s ease;
 }
 
 .details-grid {
@@ -254,6 +267,7 @@ h2 {
 
 .detail-item {
     background: var(--surface-alt);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 15px;
 }
@@ -282,9 +296,7 @@ h2 {
     color: var(--muted);
 }
 
-/* =========================================
-   8. PROGRAMME PHOTO GALLERY
-========================================= */
+/* 8. PROGRAMME PHOTO GALLERY */
 
 .programme-gallery {
     margin-top: 30px;
@@ -334,9 +346,7 @@ h2 {
     transform: translateY(-4px);
 }
 
-/* =========================================
-   9. CERTIFICATE SECTION
-========================================= */
+/* 9. CERTIFICATE SECTION */
 
 .certificate-section {
     margin-top: 30px;
@@ -362,8 +372,8 @@ h2 {
     display: inline-block;
     margin: 8px 10px 8px 0;
     padding: 12px 20px;
-    background: #1a0b2e;
-    color: #fffdf7;
+    background: var(--button-bg);
+    color: var(--button-text);
     text-decoration: none;
     border: 1px solid var(--accent);
     border-radius: 9px;
@@ -373,46 +383,37 @@ h2 {
 }
 
 .certificate-button:hover {
-    background: #b58b35;
-    color: #ffffff;
+    background: var(--accent);
+    color: #151a23;
+    transform: translateY(-2px);
 }
 
-/* =========================================
-   10. FOOTER
-========================================= */
+/* 10. FOOTER */
 
 footer {
     position: relative;
     z-index: 1;
-    width: min(900px, 90%);
-    border-top: 1px solid var(--border);
-    padding: 25px 0;
+    width: min(1040px, 94%);
+    border-top: 1px solid var(--page-border);
+    padding: 20px 0 25px;
     text-align: center;
-    margin: 45px auto 0;
+    margin: 0 auto;
     color: var(--muted);
     font-size: .8rem;
 }
 
-/* =========================================
-   11. MOBILE RESPONSIVE
-========================================= */
+/* 11. MOBILE RESPONSIVE */
 
-@media (max-width: 600px) {
-
+@media (max-width: 768px) {
     .container {
-        width: 92%;
+        width: 96%;
+        margin: 12px auto;
+        padding: 0 18px 22px;
+        border-radius: 18px;
     }
 
     .programme-header {
         padding: 25px 18px;
-    }
-
-    .details-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .detail-wide {
-        grid-column: auto;
     }
 
     .details-box,
@@ -423,7 +424,7 @@ footer {
     }
 
     .main-photo {
-        height: 250px;
+        height: 300px;
     }
 
     .additional-photos {
@@ -444,6 +445,28 @@ footer {
         padding: 9px 12px;
         font-size: .75rem;
     }
+
+    footer {
+        width: 96%;
+    }
+}
+
+@media (max-width: 600px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-wide {
+        grid-column: auto;
+    }
+
+    .main-photo {
+        height: 250px;
+    }
+
+    .page-nav {
+        flex-wrap: wrap;
+    }
 }
 
 /* Respect reduced motion preferences */
@@ -455,6 +478,10 @@ footer {
 
     html {
         scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
     }
 }
 
@@ -686,9 +713,7 @@ footer {
     © 2026 Teedchanaa Sugumaran | Academic E-Portfolio
 </footer>
 
-<!-- =========================================
-     12. DARK AND LIGHT MODE SCRIPT
-========================================= -->
+<!-- 12. DARK AND LIGHT MODE SCRIPT -->
 
 <script>
 
@@ -707,9 +732,10 @@ function applyTheme(theme) {
 
 }
 
-// Load saved theme
+// Load the saved homepage theme
 
-const savedTheme = localStorage.getItem("theme") || "light";
+const savedTheme =
+    localStorage.getItem("portfolio-theme") || "light";
 
 applyTheme(savedTheme);
 
@@ -725,7 +751,7 @@ themeToggle.addEventListener("click", function () {
 
     applyTheme(newTheme);
 
-    localStorage.setItem("theme", newTheme);
+    localStorage.setItem("portfolio-theme", newTheme);
 
 });
 
