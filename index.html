@@ -29,7 +29,6 @@
     --shadow: 0 10px 35px rgba(30, 40, 55, 0.06);
     --nav-bg: rgba(247,246,242,0.94);
 
-    /* NEW: Floating design */
     --gold-border: rgba(182, 140, 98, 0.48);
     --gold-hover: #b68c62;
     --star-colour: #b68c62;
@@ -37,6 +36,12 @@
     --hero-bg: rgba(255, 255, 255, 0.94);
     --floating-shadow: 0 18px 45px rgba(36, 59, 83, 0.10);
     --hover-shadow: 0 20px 45px rgba(182, 140, 98, 0.20);
+
+    /* NEW: Centred portfolio background */
+    --page-width: 1040px;
+    --page-bg: rgba(255, 255, 255, 0.65);
+    --outer-bg: #e9e7e1;
+    --page-border: rgba(182, 140, 98, 0.25);
 }
 
 /* =========================================
@@ -55,7 +60,6 @@
     --shadow: 0 10px 35px rgba(0,0,0,0.18);
     --nav-bg: rgba(21,26,35,0.95);
 
-    /* NEW: Dark mode floating design */
     --gold-border: rgba(215, 181, 139, 0.40);
     --gold-hover: #e6c28d;
     --star-colour: #e6c28d;
@@ -63,6 +67,11 @@
     --hero-bg: rgba(32, 39, 53, 0.96);
     --floating-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
     --hover-shadow: 0 20px 45px rgba(215, 181, 139, 0.16);
+
+    /* NEW: Dark mode centred background */
+    --page-bg: rgba(32, 39, 53, 0.72);
+    --outer-bg: #10151e;
+    --page-border: rgba(215, 181, 139, 0.25);
 }
 
 /* =========================================
@@ -78,11 +87,12 @@
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
+    background: var(--outer-bg);
     color: var(--text);
     line-height: 1.7;
     transition: background .3s, color .3s;
     isolation: isolate;
+    min-height: 100vh;
 }
 
 a {
@@ -100,11 +110,11 @@ section {
 }
 
 .section {
-    padding: 95px 0;
+    padding: 75px 0;
 }
 
 .section-heading {
-    margin-bottom: 42px;
+    margin-bottom: 35px;
 }
 
 .eyebrow {
@@ -139,6 +149,8 @@ section {
     overflow: hidden;
     pointer-events: none;
     z-index: -1;
+    background: var(--outer-bg);
+    transition: background .4s;
 }
 
 .star-layer {
@@ -160,7 +172,7 @@ section {
         radial-gradient(circle at 43% 71%, currentColor 1.5px, transparent 2px),
         radial-gradient(circle at 91% 91%, currentColor 1px, transparent 1.8px);
     background-size: 430px 370px;
-    animation: driftStars 55s ease-in-out infinite alternate;
+    animation: driftStars 35s ease-in-out infinite alternate;
 }
 
 .star-layer-two {
@@ -169,7 +181,7 @@ section {
         radial-gradient(circle at 60% 75%, currentColor 1.2px, transparent 2px),
         radial-gradient(circle at 85% 45%, currentColor 1px, transparent 1.8px);
     background-size: 310px 290px;
-    animation: driftStars 75s ease-in-out infinite alternate-reverse;
+    animation: driftStars 55s ease-in-out infinite alternate-reverse;
     opacity: .35;
 }
 
@@ -191,8 +203,8 @@ section {
 
 .star-sparkle {
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
     color: var(--star-colour);
     background: currentColor;
     clip-path: polygon(
@@ -214,11 +226,11 @@ section {
 @keyframes twinkle {
     0%, 100% {
         opacity: .25;
-        transform: scale(.8);
+        transform: scale(.8) translateY(0);
     }
     50% {
-        opacity: .8;
-        transform: scale(1.15);
+        opacity: .9;
+        transform: scale(1.2) translateY(-12px);
     }
 }
 
@@ -354,11 +366,11 @@ section {
 }
 
 /* =========================================
-   6. FLOATING HERO
+   6. CENTRED FLOATING HERO
 ========================================= */
 
 .hero {
-    padding: 65px 0 75px;
+    padding: 50px 0 35px;
     background: transparent;
     border-bottom: none;
 }
@@ -367,11 +379,9 @@ section {
     display: grid;
     grid-template-columns: 1.5fr .8fr;
     align-items: center;
-    gap: 50px;
-
-    /* Centred floating introduction card */
-    width: min(1040px, 90%);
-    padding: clamp(28px, 5vw, 60px);
+    gap: 40px;
+    width: min(1000px, 92%);
+    padding: clamp(28px, 5vw, 55px);
     background: var(--hero-bg);
     border: 1px solid var(--gold-border);
     border-radius: 24px;
@@ -843,6 +853,7 @@ footer {
     text-align: center;
     color: var(--muted);
     font-size: .8rem;
+    background: var(--nav-bg);
 }
 
 /* =========================================
@@ -913,7 +924,100 @@ footer {
 }
 
 /* =========================================
-   16. RESPONSIVE
+   16. NEW CENTRED FLOATING PAGE DESIGN
+========================================= */
+
+/*
+   The outer background remains full screen.
+   The portfolio content stays in the middle.
+   Stars are visible around the left and right.
+*/
+
+main {
+    position: relative;
+    width: min(var(--page-width), 92%);
+    margin: 35px auto;
+    background: var(--page-bg);
+    border: 1px solid var(--page-border);
+    border-radius: 28px;
+    box-shadow: var(--floating-shadow);
+    overflow: clip;
+    transition:
+        background .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+}
+
+/* Keep every section inside the centred page */
+
+main .container {
+    width: 88%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Keep the hero slightly wider than the other content */
+
+main .hero-grid {
+    width: 92%;
+    max-width: 940px;
+}
+
+/* Remove the full-width grey section backgrounds */
+
+main .section {
+    background: transparent !important;
+    border-top: 1px solid var(--page-border);
+    padding: 65px 0;
+}
+
+/* Give the cards a subtle floating appearance */
+
+main .about-card,
+main .info-card,
+main .education-card,
+main .skill-card,
+main .project-card,
+main .talk-card,
+main .credentials-box {
+    box-shadow: var(--shadow);
+}
+
+/* Decorative stars along the sides of the page */
+
+main::before,
+main::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--gold-border),
+        transparent
+    );
+    pointer-events: none;
+}
+
+main::before {
+    left: 15px;
+}
+
+main::after {
+    right: 15px;
+}
+
+/* Keep the navigation aligned with the centred page */
+
+.navbar .container {
+    max-width: 1120px;
+}
+
+/* =========================================
+   17. RESPONSIVE
 ========================================= */
 
 @media(max-width: 1050px) {
@@ -963,19 +1067,37 @@ footer {
     .skills-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    main {
+        width: 94%;
+    }
 }
 
 @media(max-width: 600px) {
     .section {
-        padding: 65px 0;
+        padding: 45px 0;
+    }
+
+    main {
+        width: 94%;
+        margin: 18px auto;
+        border-radius: 20px;
+    }
+
+    main .section {
+        padding: 40px 0;
+    }
+
+    main .container {
+        width: 90%;
     }
 
     .hero {
-        padding: 30px 0 40px;
+        padding: 25px 0;
     }
 
-    .hero-grid {
-        width: 92%;
+    main .hero-grid {
+        width: 94%;
         padding: 25px 20px;
         border-radius: 18px;
     }
@@ -999,6 +1121,16 @@ footer {
 
     .contact-box h2 {
         font-size: 1.8rem;
+    }
+
+    main::before,
+    main::after {
+        display: none;
+    }
+
+    .star-sparkle {
+        width: 8px;
+        height: 8px;
     }
 }
 
@@ -1033,6 +1165,13 @@ footer {
     <span class="star-sparkle" style="top:68%; left:4%;"></span>
     <span class="star-sparkle" style="top:82%; left:94%;"></span>
     <span class="star-sparkle" style="top:93%; left:28%;"></span>
+
+    <!-- NEW: Additional floating stars -->
+    <span class="star-sparkle" style="top:43%; left:9%; animation-delay:2s;"></span>
+    <span class="star-sparkle" style="top:54%; left:93%; animation-delay:3s;"></span>
+    <span class="star-sparkle" style="top:36%; left:3%; animation-delay:1s;"></span>
+    <span class="star-sparkle" style="top:12%; left:96%; animation-delay:4s;"></span>
+    <span class="star-sparkle" style="top:76%; left:8%; animation-delay:2s;"></span>
 </div>
 
 <!-- NAVIGATION -->
@@ -1671,7 +1810,7 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 
 });
 
-// NEW: GENTLE SCROLL REVEAL
+// GENTLE SCROLL REVEAL
 
 const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
