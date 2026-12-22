@@ -1,40 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Industry Talk 1: Creative Thinking | Teedchanaa's E-Portfolio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
+    <script>
+        document.documentElement.setAttribute(
+            "data-theme",
+            localStorage.getItem("portfolio-theme") || "light"
+        );
+    </script>
+
     <style>
         :root {
-            --navy: #1a0b2e;
-            --champagne: #d4af37;
-            --page-bg: #fffdf7;
+            --navy: #243b53;
+            --champagne: #b68c62;
+            --page-bg: #f7f6f2;
             --card-bg: #ffffff;
-            --text-main: #51495a;
-            --text-muted: #716a78;
-            --border-color: #e8dfd0;
+            --text-main: #243b53;
+            --text-muted: #64748b;
+            --border-color: #ded6c9;
+            --star-color: rgba(182, 140, 98, .65);
+            --shadow: rgba(36, 59, 83, .08);
         }
 
         [data-theme="dark"] {
-            --navy: #1a0b2e;
-            --champagne: #FFD700;
-            --page-bg: #12071f;
-            --card-bg: #221238;
-            --text-main: #e0d0e8;
-            --text-muted: #d0c0e0;
-            --border-color: #3b225c;
+            --navy: #243b53;
+            --champagne: #d7b58b;
+            --page-bg: #151a23;
+            --card-bg: #1e2633;
+            --text-main: #f1ede7;
+            --text-muted: #b9c3d0;
+            --border-color: #3d4654;
+            --star-color: rgba(215, 181, 139, .85);
+            --shadow: rgba(0, 0, 0, .25);
         }
 
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -44,10 +60,101 @@
             font-family: 'DM Sans', sans-serif;
             line-height: 1.75;
             transition: background-color .3s ease, color .3s ease;
+            isolation: isolate;
         }
 
+        /* MOVING STAR BACKGROUND */
+
+        .star-background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star-layer {
+            position: absolute;
+            inset: -100px;
+            background-repeat: repeat;
+        }
+
+        .stars-small {
+            background-image:
+                radial-gradient(1px 1px at 12px 20px,
+                    var(--star-color) 95%, transparent),
+                radial-gradient(1px 1px at 50px 65px,
+                    var(--star-color) 95%, transparent),
+                radial-gradient(1px 1px at 85px 35px,
+                    var(--star-color) 95%, transparent),
+                radial-gradient(1px 1px at 110px 90px,
+                    var(--star-color) 95%, transparent);
+
+            background-size: 130px 120px;
+            opacity: .65;
+            animation: starDrift 45s linear infinite;
+        }
+
+        .stars-medium {
+            background-image:
+                radial-gradient(1.5px 1.5px at 20px 30px,
+                    var(--star-color) 95%, transparent),
+                radial-gradient(1.5px 1.5px at 75px 100px,
+                    var(--star-color) 95%, transparent),
+                radial-gradient(2px 2px at 140px 55px,
+                    var(--star-color) 95%, transparent);
+
+            background-size: 180px 160px;
+            opacity: .8;
+            animation: starDrift 32s linear infinite reverse;
+        }
+
+        .stars-bright {
+            background-image:
+                radial-gradient(2px 2px at 40px 50px,
+                    var(--star-color) 95%, transparent),
+                radial-gradient(2px 2px at 160px 130px,
+                    var(--star-color) 95%, transparent);
+
+            background-size: 230px 210px;
+            animation: starDrift 55s linear infinite,
+                       starTwinkle 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes starDrift {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(100px, -100px);
+            }
+        }
+
+        @keyframes starTwinkle {
+            from {
+                opacity: .4;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* THIN GOLD PAGE BORDER */
+
+        .page-border {
+            position: fixed;
+            inset: 7px;
+            border: 1px solid var(--champagne);
+            border-radius: 12px;
+            opacity: .45;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* MAIN CONTENT */
+
         main {
-            width: min(900px, calc(100% - 36px));
+            width: min(900px, calc(100% - 48px));
             margin: 42px auto 64px;
         }
 
@@ -57,9 +164,10 @@
             gap: 8px;
             padding: 10px 16px;
             margin-bottom: 28px;
+            border: 1px solid var(--champagne);
             border-radius: 8px;
             background: var(--navy);
-            color: var(--champagne);
+            color: #f5dfbd;
             text-decoration: none;
             font-weight: 700;
             transition: transform .2s ease, opacity .2s ease;
@@ -81,13 +189,7 @@
 
         h1, h2, h3 {
             font-family: 'Playfair Display', serif;
-            color: var(--navy);
-        }
-
-        [data-theme="dark"] h1,
-        [data-theme="dark"] h2,
-        [data-theme="dark"] h3 {
-            color: var(--champagne);
+            color: var(--text-main);
         }
 
         h1 {
@@ -115,6 +217,8 @@
             font-size: clamp(1.45rem, 3vw, 1.8rem);
         }
 
+        /* DETAILS AND CONTENT CARDS */
+
         .details-box,
         .reflection-box,
         .takeaways-box {
@@ -122,7 +226,7 @@
             border: 1px solid var(--border-color);
             border-radius: 14px;
             background: var(--card-bg);
-            box-shadow: 0 8px 24px rgba(20, 10, 35, .05);
+            box-shadow: 0 8px 24px var(--shadow);
         }
 
         .details-grid {
@@ -138,7 +242,7 @@
         .detail-label {
             display: block;
             margin-bottom: 3px;
-            color: var(--text-muted);
+            color: var(--champagne);
             font-size: .76rem;
             font-weight: 700;
             letter-spacing: .08em;
@@ -153,6 +257,8 @@
         .detail-wide {
             grid-column: 1 / -1;
         }
+
+        /* EVENT PHOTOGRAPHS */
 
         .gallery-intro {
             margin: -5px 0 16px;
@@ -171,7 +277,7 @@
             border: 1px solid var(--border-color);
             border-radius: 13px;
             background: var(--card-bg);
-            box-shadow: 0 8px 22px rgba(20, 10, 35, .06);
+            box-shadow: 0 8px 22px var(--shadow);
         }
 
         .photo-card.featured {
@@ -201,6 +307,35 @@
             font-weight: 600;
         }
 
+        /* YOUTUBE VIDEO */
+
+        .youtube-section {
+            margin-top: 34px;
+        }
+
+        .youtube-icon {
+            color: var(--champagne);
+        }
+
+        .youtube-container {
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            background: var(--card-bg);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        .youtube-container iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* PERSONAL REFLECTION */
+
         .reflection-box {
             border-left: 4px solid var(--champagne);
             line-height: 1.85;
@@ -214,6 +349,8 @@
             margin-bottom: 0;
         }
 
+        /* KEY TAKEAWAYS */
+
         .takeaways-box ul {
             margin: 0;
             padding-left: 22px;
@@ -224,9 +361,15 @@
             color: var(--text-main);
         }
 
+        .takeaways-box li::marker {
+            color: var(--champagne);
+        }
+
+        /* MOBILE RESPONSIVE */
+
         @media (max-width: 600px) {
             main {
-                width: min(100% - 28px, 900px);
+                width: calc(100% - 32px);
                 margin-top: 26px;
             }
 
@@ -250,11 +393,37 @@
             .takeaways-box {
                 padding: 18px;
             }
+
+            .page-border {
+                inset: 4px;
+            }
+        }
+
+        /* RESPECT REDUCED MOTION SETTINGS */
+
+        @media (prefers-reduced-motion: reduce) {
+            .star-layer {
+                animation: none;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <!-- MOVING STAR BACKGROUND -->
+    <div class="star-background" aria-hidden="true">
+        <div class="star-layer stars-small"></div>
+        <div class="star-layer stars-medium"></div>
+        <div class="star-layer stars-bright"></div>
+    </div>
+
+    <div class="page-border" aria-hidden="true"></div>
+
     <main>
 
         <a href="index.html" class="back-btn">
@@ -361,28 +530,25 @@
 
             </div>
         </section>
+
+        <!-- YOUTUBE VIDEO SECTION -->
+        <section class="youtube-section">
+
+            <h2>
+                <span class="youtube-icon">▶</span>
+                Watch Industry Talk 1
+            </h2>
+
+            <div class="youtube-container">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/tLJyQ8WyYx4"
+                    title="Industry Talk 1 YouTube Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
             </div>
+
         </section>
-
-        
-<!-- YOUTUBE VIDEO SECTION -->
-<section class="youtube-section">
-
-    <h2>
-        <span class="youtube-icon">▶</span>
-        Watch Industry Talk 1
-    </h2>
-
-    <div class="youtube-container">
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/tLJyQ8WyYx4"
-            title="Industry Talk 1 YouTube Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-        </iframe>
-    </div>
-
-</section>
 
         <!-- ASSIGNMENT REPORT PDF -->
         <section class="section" aria-labelledby="report-heading">
@@ -484,6 +650,16 @@
             document.querySelector('.subtitle').innerText =
                 'Learn how ORTECH applies analytics engineering in practice...';
         }
+
+        // Synchronise theme when it changes in another tab.
+        window.addEventListener('storage', function(event) {
+            if (event.key === 'portfolio-theme') {
+                document.documentElement.setAttribute(
+                    'data-theme',
+                    event.newValue || 'light'
+                );
+            }
+        });
     </script>
 
 </body>
