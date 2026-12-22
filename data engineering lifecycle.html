@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Data Engineering Lifecycle | Teedchanaa's E-Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-alt: #efeee9;
+    --text: #282b32;
+    --muted: #777a82;
+    --primary: #243b53;
+    --accent: #b68c62;
+    --border: #e7e3dc;
+    --gold-border: rgba(182, 140, 98, 0.48);
+    --shadow: 0 10px 35px rgba(30, 40, 55, 0.06);
+    --page-bg: rgba(255, 255, 255, 0.85);
+    --outer-bg: #e9e7e1;
+    --nav-bg: rgba(247, 246, 242, 0.94);
+    --star-colour: #b68c62;
+}
+
+[data-theme="dark"] {
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
+    --text: #f2f0eb;
+    --muted: #b2b7c1;
+    --primary: #d7b58b;
+    --accent: #d7b58b;
+    --border: #354050;
+    --gold-border: rgba(215, 181, 139, 0.40);
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+    --page-bg: rgba(32, 39, 53, 0.85);
+    --outer-bg: #10151e;
+    --nav-bg: rgba(21, 26, 35, 0.95);
+    --star-colour: #e6c28d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--outer-bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    isolation: isolate;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ANIMATED BACKGROUND */
+
+.star-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 12% 18%, var(--star-colour) 1.5px, transparent 2px),
+        radial-gradient(circle at 31% 42%, var(--star-colour) 1px, transparent 2px),
+        radial-gradient(circle at 56% 12%, var(--star-colour) 1.5px, transparent 2px),
+        radial-gradient(circle at 74% 67%, var(--star-colour) 1px, transparent 2px);
+    background-size: 430px 370px;
+    opacity: .45;
+    animation: driftStars 35s ease-in-out infinite alternate;
+}
+
+@keyframes driftStars {
+    from { transform: translate(0, 0); }
+    to { transform: translate(20px, -25px); }
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    width: min(1120px, 90%);
+    min-height: 76px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-text strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+}
+
+.logo-text span {
+    color: var(--accent);
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.back-link {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.theme-btn {
+    border: 1px solid var(--gold-border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* MAIN PAGE */
+
+main {
+    width: min(1040px, 92%);
+    margin: 35px auto;
+    padding: clamp(24px, 5vw, 55px);
+    background: var(--page-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 12px;
+}
+
+.page-heading p,
+.video-card p {
+    color: var(--muted);
+}
+
+/* VIDEO CARD */
+
+.video-card {
+    background: var(--surface);
+    border: 1px solid var(--gold-border);
+    border-radius: 16px;
+    padding: clamp(18px, 3vw, 30px);
+    box-shadow: var(--shadow);
+}
+
+.video-label {
+    display: inline-block;
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+    margin: 20px 0;
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.youtube-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: .88rem;
+    font-weight: 700;
+    margin-top: 5px;
+    transition: transform .2s;
+}
+
+[data-theme="dark"] .youtube-btn {
+    color: #151a23;
+}
+
+.youtube-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 18px auto;
+        border-radius: 18px;
+    }
+
+    .nav-inner {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="star-background" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="nav-inner">
+
+        <a href="index.html" class="logo">
+            <img src="UTM-LOGO.webp.png" alt="UTM Logo">
+
+            <div class="logo-text">
+                <strong>FC</strong>
+                <span>FACULTY OF COMPUTING</span>
+            </div>
+        </a>
+
+        <div class="nav-actions">
+            <a href="index.html#portfolio" class="back-link">
+                ← Portfolio
+            </a>
+
+            <button class="theme-btn" id="theme-toggle"
+                    type="button">
+                Dark Mode
+            </button>
+        </div>
+
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <header class="page-heading">
+        <div class="eyebrow">
+            Academic Portfolio / 02
+        </div>
+
+        <h1>Data Engineering Lifecycle</h1>
+
+        <p>
+            A collection of my data engineering case studies
+            and video presentations.
+        </p>
+    </header>
+
+    <!-- VIDEO 01 -->
+    <section class="video-card">
+
+        <span class="video-label">VIDEO 01</span>
+
+        <h2>Case Study on UTM e-learning</h2>
+
+        <p>
+            A video case study exploring UTM e-learning.
+        </p>
+
+        <div class="video-frame">
+            <iframe
+                src="https://www.youtube.com/embed/tLJyQ8WyYx4"
+                title="Case Study on UTM e-learning"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <a
+            href="https://youtu.be/tLJyQ8WyYx4?si=8-Okc64fCjUc9EWn"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="youtube-btn">
+            Watch on YouTube ↗
+        </a>
+
+    </section>
+
+    <!-- Add Video 02 here later when ready -->
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        © 2026 Teedchanaa Sugumaran.
+        Academic E-Portfolio | SCST1133
+    </p>
+</footer>
+
+<script>
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+    if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "Light Mode";
+    } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggle.textContent = "Dark Mode";
+    }
+}
+
+applyTheme(localStorage.getItem("portfolio-theme"));
+
+themeToggle.addEventListener("click", function () {
+    const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+
+    const newTheme = isDark ? "light" : "dark";
+
+    localStorage.setItem("portfolio-theme", newTheme);
+    applyTheme(newTheme);
+});
+</script>
+
+</body>
+</html>
