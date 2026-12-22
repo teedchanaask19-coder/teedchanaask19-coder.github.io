@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -219,6 +218,7 @@ section {
 .star-sparkle:nth-child(4) {
     animation-delay: 2s;
 }
+   }
 
 @keyframes twinkle {
     0%, 100% {
@@ -438,7 +438,7 @@ section {
     color: var(--muted);
     max-width: 600px;
     font-size: 1.02rem;
-    margin-bottom: 30px;
+       margin-bottom: 30px;
 }
 
 .hero-buttons {
@@ -650,7 +650,97 @@ section {
 }
 
 /* =========================================
-   9. PORTFOLIO
+   9. LEARNING JOURNEY
+========================================= */
+
+.learning-journey-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+   .learning-journey-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 21px;
+    border: 1px solid var(--gold-border);
+    border-radius: 30px;
+    color: var(--primary);
+    background: var(--surface);
+    font-size: .88rem;
+    font-weight: 700;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.learning-journey-link a:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-hover);
+    box-shadow: var(--hover-shadow);
+}
+
+.journey-list {
+    position: relative;
+    display: grid;
+    gap: 20px;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.journey-card {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--gold-border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.journey-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold-hover);
+    box-shadow: var(--hover-shadow);
+}
+
+.journey-number {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    color: var(--accent);
+    border: 1px solid var(--gold-border);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.journey-card h3 {
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.journey-card p {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.journey-note {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--accent);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   10. PORTFOLIO
 ========================================= */
 
 .portfolio-grid {
@@ -786,8 +876,7 @@ section {
     color: var(--muted);
     margin-bottom: 18px;
 }
-
-.text-link {
+   .text-link {
     color: var(--accent);
     font-size: .85rem;
     font-weight: 700;
@@ -1007,8 +1096,7 @@ main::after {
 main::before {
     left: 15px;
 }
-
-main::after {
+   main::after {
     right: 15px;
 }
 
@@ -1113,6 +1201,12 @@ main::after {
 
     .education-card {
         flex-direction: column;
+    }
+
+    .journey-card {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 21px;
     }
 
     .contact-box {
@@ -1221,7 +1315,7 @@ main::after {
 
 <!-- HERO -->
 <section class="hero" id="home">
-    <div class="container hero-grid">
+       <div class="container hero-grid">
 
         <div class="fade-in">
             <div class="hero-label">
@@ -1427,6 +1521,101 @@ main::after {
 
         </div>
 
+        <div class="learning-journey-link">
+            <a href="#learning-journey">
+                Explore My Learning Journey <span aria-hidden="true">↓</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- MY LEARNING JOURNEY -->
+<section class="section" id="learning-journey">
+    <div class="container">
+               <div class="section-heading">
+            <div class="eyebrow">03 / Personal Growth</div>
+            <h2>My Learning Journey</h2>
+            <p>
+                Reflecting on how I am developing my knowledge, adapting to
+                new challenges and discovering how I can apply what I learn.
+            </p>
+        </div>
+
+        <div class="journey-list">
+
+            <article class="journey-card">
+                <div class="journey-number">01</div>
+                <div>
+                    <h3>My Starting Point</h3>
+                    <p>
+                        My academic background was in Pure Science. Moving into
+                        Computer Science and Data Engineering introduced me to
+                        a new field, new ways of thinking and concepts that I
+                        had not studied in depth before.
+                    </p>
+                </div>
+            </article>
+
+            <article class="journey-card">
+                <div class="journey-number">02</div>
+                <div>
+                    <h3>Key Learning Experiences</h3>
+                    <p>
+                        I have started exploring data engineering foundations,
+                        data acquisition, data management, data governance and
+                        programming. These topics are helping me understand
+                        how data is collected, organised, processed and used.
+                    </p>
+                </div>
+            </article>
+
+            <article class="journey-card">
+                <div class="journey-number">03</div>
+                <div>
+                    <h3>Challenges & Improvements</h3>
+                    <p>
+                        Since this field is new to me, I find many of the
+                        concepts challenging. Understanding data pipelines has
+                        been particularly difficult. I am working on improving
+                        by reviewing concepts, following each process step by
+                        step and connecting new ideas to practical examples.
+                    </p>
+                </div>
+            </article>
+
+            <article class="journey-card">
+                <div class="journey-number">04</div>
+                <div>
+                    <h3>My Progress</h3>
+                    <p>
+                        Although I am still at the beginning of my journey,
+                        I have gained a better understanding of several
+                        important concepts. I hope to build on this knowledge
+                        throughout my studies and use it in future projects
+                        and career opportunities.
+                    </p>
+                </div>
+            </article>
+
+            <article class="journey-card">
+                <div class="journey-number">05</div>
+                <div>
+                    <h3>Looking Ahead</h3>
+                    <p>
+                        One idea I would like to explore in the future is an
+                        app that allows UTM students to order food from campus
+                        cafés without having to visit each café in person.
+                        Developing this idea could help me apply programming,
+                        database management and data engineering concepts to
+                        a practical campus need.
+                    </p>
+                    <span class="journey-note">Future idea · Not yet developed</span>
+                </div>
+            </article>
+
+        </div>
+
     </div>
 </section>
 
@@ -1435,7 +1624,7 @@ main::after {
     <div class="container">
 
         <div class="section-heading">
-            <div class="eyebrow">03 / Academic Portfolio</div>
+            <div class="eyebrow">04 / Academic Portfolio</div>
             <h2>Academic Portfolio</h2>
             <p>
                 Explore my academic projects, coursework
@@ -1543,14 +1732,13 @@ main::after {
 
     </div>
 </section>
-
 <!-- INDUSTRY TALKS -->
 <section class="section" id="talks" style="background:var(--surface-alt);">
 
     <div class="container">
 
         <div class="section-heading">
-            <div class="eyebrow">04 / Professional Exposure</div>
+            <div class="eyebrow">05 / Professional Exposure</div>
             <h2>Industry Talks & Visits</h2>
             <p>
                 Learning beyond the classroom through exposure to
@@ -1626,7 +1814,7 @@ main::after {
     <div class="container">
 
         <div class="section-heading">
-            <div class="eyebrow">05 / Personal Development</div>
+            <div class="eyebrow">06 / Personal Development</div>
             <h2>Credentials & Learning</h2>
             <p>
                 Exploring university life and personal growth through
@@ -1785,8 +1973,7 @@ const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("open");
+       const isOpen = navLinks.classList.toggle("open");
 
     menuBtn.setAttribute("aria-expanded", isOpen);
     menuBtn.textContent = isOpen ? "✕" : "☰";
@@ -1813,7 +2000,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 
     const revealElements = document.querySelectorAll(
         ".section-heading, .about-card, .info-card, " +
-        ".education-card, .skill-card, .project-card, " +
+        ".education-card, .skill-card, .journey-card, .project-card, " +
         ".talk-card, .contact-box"
     );
 
