@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -218,7 +219,6 @@ section {
 .star-sparkle:nth-child(4) {
     animation-delay: 2s;
 }
-   }
 
 @keyframes twinkle {
     0%, 100% {
@@ -251,8 +251,6 @@ section {
     align-items: center;
     gap: 12px;
 }
-
-/* UTM LOGO + FACULTY OF COMPUTING */
 
 .logo {
     display: flex;
@@ -438,7 +436,7 @@ section {
     color: var(--muted);
     max-width: 600px;
     font-size: 1.02rem;
-       margin-bottom: 30px;
+    margin-bottom: 30px;
 }
 
 .hero-buttons {
@@ -658,7 +656,8 @@ section {
     justify-content: center;
     margin-top: 35px;
 }
-   .learning-journey-link a {
+
+.learning-journey-link a {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -831,7 +830,7 @@ section {
 }
 
 /* =========================================
-   10. INDUSTRY TALKS
+   11. INDUSTRY TALKS
 ========================================= */
 
 .talk-grid {
@@ -876,14 +875,15 @@ section {
     color: var(--muted);
     margin-bottom: 18px;
 }
-   .text-link {
+
+.text-link {
     color: var(--accent);
     font-size: .85rem;
     font-weight: 700;
 }
 
 /* =========================================
-   11. CREDENTIALS
+   12. CREDENTIALS
 ========================================= */
 
 .credentials-box {
@@ -901,7 +901,7 @@ section {
 }
 
 /* =========================================
-   12. CONTACT
+   13. CONTACT
 ========================================= */
 
 .contact-box {
@@ -953,7 +953,7 @@ section {
 }
 
 /* =========================================
-   13. FOOTER
+   14. FOOTER
 ========================================= */
 
 footer {
@@ -966,7 +966,7 @@ footer {
 }
 
 /* =========================================
-   14. FLOATING CARD EFFECTS
+   15. FLOATING CARD EFFECTS
 ========================================= */
 
 .about-card,
@@ -999,7 +999,7 @@ footer {
 }
 
 /* =========================================
-   15. ANIMATIONS
+   16. ANIMATIONS
 ========================================= */
 
 .fade-in {
@@ -1031,7 +1031,7 @@ footer {
 }
 
 /* =========================================
-   16. NEW CENTRED FLOATING PAGE DESIGN
+   17. NEW CENTRED FLOATING PAGE DESIGN
 ========================================= */
 
 main {
@@ -1096,7 +1096,8 @@ main::after {
 main::before {
     left: 15px;
 }
-   main::after {
+
+main::after {
     right: 15px;
 }
 
@@ -1105,7 +1106,7 @@ main::before {
 }
 
 /* =========================================
-   17. RESPONSIVE
+   18. RESPONSIVE
 ========================================= */
 
 @media(max-width: 1050px) {
@@ -1195,7 +1196,9 @@ main::before {
         height: 285px;
     }
 
-    .portfolio-grid, .talk-grid, .skills-grid {
+    .portfolio-grid,
+    .talk-grid,
+    .skills-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1269,7 +1272,6 @@ main::before {
 <nav class="navbar">
     <div class="container nav-inner">
 
-        <!-- UTM LOGO + FACULTY OF COMPUTING -->
         <a href="#home" class="logo">
             <img src="UTM-LOGO.webp.png"
                  alt="Universiti Teknologi Malaysia Logo">
@@ -1315,7 +1317,7 @@ main::before {
 
 <!-- HERO -->
 <section class="hero" id="home">
-       <div class="container hero-grid">
+    <div class="container hero-grid">
 
         <div class="fade-in">
             <div class="hero-label">
@@ -1533,7 +1535,8 @@ main::before {
 <!-- MY LEARNING JOURNEY -->
 <section class="section" id="learning-journey">
     <div class="container">
-               <div class="section-heading">
+
+        <div class="section-heading">
             <div class="eyebrow">03 / Personal Growth</div>
             <h2>My Learning Journey</h2>
             <p>
@@ -1634,6 +1637,7 @@ main::before {
 
         <div class="portfolio-grid">
 
+            <!-- CARD 01 -->
             <article class="project-card">
                 <div class="project-top">
                     <span class="project-number">01</span>
@@ -1658,35 +1662,38 @@ main::before {
                 </div>
             </article>
 
+            <!-- CARD 02 -->
             <article class="project-card">
-    <div class="project-top">
-        <span class="project-number">02</span>
-        <span class="project-category">DATA ENGINEERING</span>
-    </div>
+                <div class="project-top">
+                    <span class="project-number">02</span>
+                    <span class="project-category">DATA ENGINEERING</span>
+                </div>
 
-    <div class="project-body">
-        <span class="status">● Video Available</span>
-        <h3>Data Engineering Lifecycle</h3>
+                <div class="project-body">
+                    <span class="status">● Video Available</span>
+                    <h3>Data Engineering Lifecycle</h3>
 
-        <p>
-            Explore my data engineering case study on UTM
-            e-learning through a video presentation.
-        </p>
+                    <p>
+                        Explore my data engineering case study on UTM
+                        e-learning through a video presentation.
+                    </p>
 
-        <div class="project-tags">
-            <span>Data Engineering</span>
-            <span>Case Study</span>
-            <span>Video</span>
-        </div>
+                    <div class="project-tags">
+                        <span>Data Engineering</span>
+                        <span>Case Study</span>
+                        <span>Video</span>
+                    </div>
 
-        <div style="margin-top: 18px;">
-            <a href="data%20engineering%20lifecycle.html"
-                View Case Study →
-            </a>
-        </div>
-    </div>
-</article>
+                    <div style="margin-top: 18px;">
+                        <a href="data%20engineering%20lifecycle.html"
+                           class="text-link">
+                            View Case Study →
+                        </a>
+                    </div>
+                </div>
+            </article>
 
+            <!-- CARD 03 -->
             <article class="project-card">
                 <div class="project-top">
                     <span class="project-number">03</span>
@@ -1710,6 +1717,7 @@ main::before {
                 </div>
             </article>
 
+            <!-- CARD 04 -->
             <article class="project-card">
                 <div class="project-top">
                     <span class="project-number">04</span>
@@ -1738,6 +1746,7 @@ main::before {
 
     </div>
 </section>
+
 <!-- INDUSTRY TALKS -->
 <section class="section" id="talks" style="background:var(--surface-alt);">
 
@@ -1979,7 +1988,7 @@ const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
-       const isOpen = navLinks.classList.toggle("open");
+    const isOpen = navLinks.classList.toggle("open");
 
     menuBtn.setAttribute("aria-expanded", isOpen);
     menuBtn.textContent = isOpen ? "✕" : "☰";
