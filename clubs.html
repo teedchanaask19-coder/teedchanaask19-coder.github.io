@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,18 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script>
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+        document.documentElement.setAttribute("data-theme", "light");
+    }
+</script>
 
 <style>
 
@@ -18,33 +29,45 @@
 ========================================= */
 
 :root {
-    --bg: #fffdf7;
+    --bg: #f7f6f2;
     --surface: #ffffff;
-    --surface-alt: #f7f3e9;
+    --surface-alt: #efeee9;
 
-    --navy: #1a0b2e;
-    --gold: #d4af37;
+    --navy: #243b53;
+    --gold: #b68c62;
 
-    --text: #241b2f;
-    --muted: #77717e;
-    --border: #e9e2d5;
+    --text: #282b32;
+    --muted: #777a82;
+    --border: #e7e3dc;
 
-    --shadow: 0 8px 28px rgba(26, 11, 46, 0.07);
+    --gold-border: rgba(182, 140, 98, 0.65);
+    --star: #b68c62;
+
+    --button-bg: #243b53;
+    --button-text: #ffffff;
+
+    --shadow: 0 10px 35px rgba(30,40,55,.06);
 }
 
 [data-theme="dark"] {
-    --bg: #17121f;
-    --surface: #241c30;
-    --surface-alt: #30263d;
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
 
-    --navy: #f0e7fa;
-    --gold: #e3c46b;
+    --navy: #d7b58b;
+    --gold: #d7b58b;
 
-    --text: #f5f0fa;
-    --muted: #bcb2c8;
-    --border: #40354d;
+    --text: #f2f0eb;
+    --muted: #b2b7c1;
+    --border: #354050;
 
-    --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+    --gold-border: rgba(215, 181, 139, 0.65);
+    --star: #d7b58b;
+
+    --button-bg: #d7b58b;
+    --button-text: #151a23;
+
+    --shadow: 0 10px 35px rgba(0,0,0,.18);
 }
 
 
@@ -67,7 +90,13 @@ body {
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
-    transition: background 0.3s ease, color 0.3s ease;
+
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+
+    transition: background-color .3s ease,
+                color .3s ease;
 }
 
 a {
@@ -75,23 +104,110 @@ a {
     color: inherit;
 }
 
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+}
+
 .container {
     width: min(1100px, 90%);
     margin: auto;
+    position: relative;
+    z-index: 1;
 }
 
 
 /* =========================================
-   3. NAVIGATION
+   3. THIN GOLD PAGE BORDER
+========================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 10px;
+
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+
+    pointer-events: none;
+    z-index: 200;
+}
+
+
+/* =========================================
+   4. ANIMATED STAR BACKGROUND
+========================================= */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(
+            2px 2px at 10% 20%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            2px 2px at 85% 15%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            1.5px 1.5px at 20% 65%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            2px 2px at 75% 75%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            1.5px 1.5px at 90% 45%,
+            var(--star) 50%,
+            transparent 100%
+        );
+
+    background-size: 450px 450px;
+    opacity: .25;
+
+    animation: floatingStars 25s linear infinite;
+}
+
+@keyframes floatingStars {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 450px 450px;
+    }
+}
+
+[data-theme="dark"] body::after {
+    opacity: .4;
+}
+
+
+/* =========================================
+   5. NAVIGATION
 ========================================= */
 
 .navbar {
     background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-border);
     padding: 17px 0;
+
     position: sticky;
     top: 0;
     z-index: 100;
+
+    transition: background-color .3s ease;
 }
 
 .nav-content {
@@ -105,7 +221,7 @@ a {
     color: var(--navy);
     font-weight: 700;
     letter-spacing: 1px;
-    font-size: 0.95rem;
+    font-size: .95rem;
 }
 
 .nav-links {
@@ -117,9 +233,10 @@ a {
 
 .nav-links a {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: .9rem;
     font-weight: 500;
-    transition: color 0.3s ease;
+
+    transition: color .3s ease;
 }
 
 .nav-links a:hover,
@@ -128,14 +245,18 @@ a {
 }
 
 .theme-toggle {
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-border);
     background: var(--surface-alt);
     color: var(--text);
+
     padding: 8px 13px;
     border-radius: 20px;
+
     cursor: pointer;
     font-size: 1rem;
-    transition: 0.3s ease;
+
+    transition: background-color .3s ease,
+                border-color .3s ease;
 }
 
 .theme-toggle:hover {
@@ -144,25 +265,26 @@ a {
 
 
 /* =========================================
-   4. PAGE INTRODUCTION
+   6. PAGE INTRODUCTION
 ========================================= */
 
 .page-header {
     text-align: center;
     padding: 75px 0 50px;
+    margin-bottom: 35px;
+
+    border-bottom: 1px solid var(--gold-border);
 }
 
 .eyebrow {
     color: var(--gold);
-    font-size: 0.78rem;
+    font-size: .78rem;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
 
 .page-header h1 {
-    font-family: 'Playfair Display', serif;
-    color: var(--navy);
     font-size: clamp(2.2rem, 5vw, 3.3rem);
     margin: 12px 0;
     line-height: 1.2;
@@ -172,19 +294,20 @@ a {
     color: var(--muted);
     max-width: 650px;
     margin: auto;
-    font-size: 0.98rem;
+    font-size: .98rem;
 }
 
 
 /* =========================================
-   5. CLUB PROFILE
+   7. CLUB PROFILE
 ========================================= */
 
 .club-profile {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-border);
     border-radius: 20px;
     box-shadow: var(--shadow);
+
     padding: 30px;
 
     display: flex;
@@ -192,22 +315,26 @@ a {
     gap: 28px;
 
     margin-bottom: 65px;
+
+    transition: background-color .3s ease,
+                border-color .3s ease;
 }
 
 .club-logo {
     width: 125px;
     height: 125px;
+
     object-fit: contain;
     background: #ffffff;
-    border: 1px solid var(--border);
+
+    border: 1px solid var(--gold-border);
     border-radius: 16px;
+
     padding: 8px;
     flex-shrink: 0;
 }
 
 .club-info h2 {
-    color: var(--navy);
-    font-family: 'Playfair Display', serif;
     font-size: 1.8rem;
     margin-bottom: 5px;
 }
@@ -216,21 +343,24 @@ a {
     display: inline-block;
     background: var(--surface-alt);
     color: var(--navy);
+
     padding: 5px 13px;
     border-radius: 20px;
-    font-size: 0.75rem;
+
+    font-size: .75rem;
     font-weight: 700;
+
     margin: 8px 0 12px;
 }
 
 .club-info p {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: .95rem;
 }
 
 
 /* =========================================
-   6. ACTIVITIES SECTION
+   8. ACTIVITIES SECTION
 ========================================= */
 
 .activities-section {
@@ -242,15 +372,13 @@ a {
 }
 
 .section-heading h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--navy);
     font-size: 2rem;
     margin-bottom: 5px;
 }
 
 .section-heading p {
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: .92rem;
 }
 
 .activity-grid {
@@ -262,12 +390,12 @@ a {
 
 
 /* =========================================
-   7. PROFESSIONAL ACTIVITY CARD
+   9. PROFESSIONAL ACTIVITY CARD
 ========================================= */
 
 .activity-card {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-border);
     border-radius: 17px;
     overflow: hidden;
     box-shadow: var(--shadow);
@@ -275,13 +403,14 @@ a {
     display: flex;
     flex-direction: column;
 
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                background-color .3s ease;
 }
 
 .activity-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 14px 32px rgba(26, 11, 46, 0.12);
+    box-shadow: 0 14px 32px rgba(30,40,55,.12);
 }
 
 
@@ -292,6 +421,8 @@ a {
     height: 230px;
     overflow: hidden;
     background: var(--surface-alt);
+
+    border-bottom: 1px solid var(--gold-border);
 }
 
 .activity-image img {
@@ -299,7 +430,8 @@ a {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease;
+
+    transition: transform .4s ease;
 }
 
 .activity-card:hover .activity-image img {
@@ -318,14 +450,12 @@ a {
 
 .activity-number {
     color: var(--gold);
-    font-size: 0.75rem;
+    font-size: .75rem;
     font-weight: 700;
     letter-spacing: 1.5px;
 }
 
 .activity-content h3 {
-    color: var(--navy);
-    font-family: 'Playfair Display', serif;
     font-size: 1.25rem;
     line-height: 1.4;
     margin: 10px 0;
@@ -333,7 +463,7 @@ a {
 
 .activity-content p {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: .9rem;
     line-height: 1.8;
     margin-bottom: 22px;
 }
@@ -349,33 +479,38 @@ a {
 
     width: fit-content;
 
-    background: #1a0b2e;
-    color: #ffffff;
+    background: var(--button-bg);
+    color: var(--button-text);
 
     padding: 11px 19px;
+    border: 1px solid var(--gold-border);
     border-radius: 8px;
 
-    font-size: 0.87rem;
+    font-size: .87rem;
     font-weight: 600;
 
-    transition: background 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
+    transition: background-color .3s ease,
+                color .3s ease,
+                transform .3s ease;
 }
 
 .details-link:hover {
     background: var(--gold);
-    color: #1a0b2e;
+    color: #ffffff;
     transform: translateY(-2px);
+}
+
+[data-theme="dark"] .details-link:hover {
+    color: #151a23;
 }
 
 
 /* =========================================
-   8. FUTURE ACTIVITY PLACEHOLDER
+   10. FUTURE ACTIVITY PLACEHOLDER
 ========================================= */
 
 .future-card {
-    border: 1px dashed var(--border);
+    border: 1px dashed var(--gold-border);
     box-shadow: none;
     background: var(--surface-alt);
 }
@@ -390,6 +525,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: var(--surface-alt);
     color: var(--gold);
 }
@@ -410,29 +546,37 @@ a {
 
 
 /* =========================================
-   9. FOOTER
+   11. FOOTER
 ========================================= */
 
 footer {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--gold-border);
     padding: 25px 0;
     text-align: center;
+
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: .85rem;
+    background: var(--bg);
 }
 
 
 /* =========================================
-   10. RESPONSIVE DESIGN
+   12. RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 900px) {
+
     .activity-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
+
+    body::before {
+        inset: 6px;
+        border-radius: 8px;
+    }
 
     .nav-content {
         flex-direction: column;
@@ -476,6 +620,26 @@ footer {
     }
 }
 
+
+/* Reduce animation for users who prefer it */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::after {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .activity-card,
+    .activity-image img,
+    .details-link {
+        transition: none;
+    }
+}
+
 </style>
 </head>
 
@@ -486,6 +650,7 @@ footer {
 ========================================= -->
 
 <nav class="navbar">
+
     <div class="container nav-content">
 
         <a href="index.html" class="brand">
@@ -493,8 +658,11 @@ footer {
         </a>
 
         <div class="nav-links">
+
             <a href="index.html">Home</a>
+
             <a href="clubs.html" class="active">Clubs</a>
+
             <a href="programmes.html">Programmes</a>
 
             <button
@@ -504,9 +672,11 @@ footer {
                 title="Toggle dark mode">
                 ☾
             </button>
+
         </div>
 
     </div>
+
 </nav>
 
 
@@ -579,7 +749,6 @@ footer {
 
         <div class="activity-grid">
 
-
             <!-- ACTIVITY 01 -->
 
             <article class="activity-card">
@@ -592,7 +761,6 @@ footer {
                     >
 
                 </div>
-
 
                 <div class="activity-content">
 
@@ -623,7 +791,6 @@ footer {
             </article>
 
 
-
             <!-- FUTURE ACTIVITY PLACEHOLDER -->
 
             <article class="activity-card future-card">
@@ -650,7 +817,6 @@ footer {
                 </div>
 
             </article>
-
 
         </div>
 
@@ -685,26 +851,21 @@ function toggleTheme() {
 
     if (currentTheme === "dark") {
 
-        document.documentElement.removeAttribute("data-theme");
+        document.documentElement.setAttribute(
+            "data-theme", "light"
+        );
 
         localStorage.setItem("portfolio-theme", "light");
 
     } else {
 
-        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute(
+            "data-theme", "dark"
+        );
 
         localStorage.setItem("portfolio-theme", "dark");
 
     }
-
-}
-
-
-const savedTheme = localStorage.getItem("portfolio-theme");
-
-if (savedTheme === "dark") {
-
-    document.documentElement.setAttribute("data-theme", "dark");
 
 }
 
