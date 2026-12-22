@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,30 +9,71 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<script>
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+        document.documentElement.setAttribute("data-theme", "light");
+    }
+</script>
 
 <style>
+
+/* =========================================
+   1. THEME COLOURS
+========================================= */
+
 :root {
     --bg: #f7f6f2;
     --surface: #ffffff;
     --surface-alt: #efeee9;
+
     --text: #282b32;
     --muted: #777a82;
+
     --primary: #243b53;
     --accent: #b68c62;
+
     --border: #e7e3dc;
+    --gold-border: rgba(182, 140, 98, 0.65);
+    --star: #b68c62;
+
+    --button-bg: #243b53;
+    --button-text: #ffffff;
+
+    --shadow: 0 10px 35px rgba(30,40,55,.06);
 }
 
 [data-theme="dark"] {
-    --bg: #171b22;
-    --surface: #222833;
-    --surface-alt: #2b3340;
+    --bg: #151a23;
+    --surface: #202735;
+    --surface-alt: #293343;
+
     --text: #f2f0eb;
-    --muted: #b4b7bf;
-    --primary: #d2b48c;
-    --accent: #d2b48c;
-    --border: #39414d;
+    --muted: #b2b7c1;
+
+    --primary: #d7b58b;
+    --accent: #d7b58b;
+
+    --border: #354050;
+    --gold-border: rgba(215, 181, 139, 0.65);
+    --star: #d7b58b;
+
+    --button-bg: #d7b58b;
+    --button-text: #151a23;
+
+    --shadow: 0 10px 35px rgba(0,0,0,.18);
 }
+
+
+/* =========================================
+   2. GENERAL STYLING
+========================================= */
 
 * {
     margin: 0;
@@ -40,47 +81,185 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'DM Sans', sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.7;
+    line-height: 1.8;
+
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+
+    transition: background-color .3s ease,
+                color .3s ease;
 }
 
 .container {
     width: min(950px, 90%);
     margin: auto;
+    position: relative;
+    z-index: 1;
 }
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   3. THIN GOLD PAGE BORDER
+========================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 10px;
+
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+
+    pointer-events: none;
+    z-index: 200;
+}
+
+
+/* =========================================
+   4. ANIMATED STAR BACKGROUND
+========================================= */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(
+            2px 2px at 10% 20%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            2px 2px at 85% 15%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            1.5px 1.5px at 20% 65%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            2px 2px at 75% 75%,
+            var(--star) 50%,
+            transparent 100%
+        ),
+        radial-gradient(
+            1.5px 1.5px at 90% 45%,
+            var(--star) 50%,
+            transparent 100%
+        );
+
+    background-size: 450px 450px;
+    opacity: .25;
+
+    animation: floatingStars 25s linear infinite;
+}
+
+@keyframes floatingStars {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 450px 450px;
+    }
+}
+
+[data-theme="dark"] body::after {
+    opacity: .4;
+}
+
+
+/* =========================================
+   5. NAVIGATION
+========================================= */
 
 nav {
     background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gold-border);
     padding: 17px 0;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    transition: background-color .3s ease;
 }
 
 nav .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
 }
 
 nav a {
     color: var(--primary);
-    text-decoration: none;
     font-weight: 600;
+    transition: color .3s ease;
+}
+
+nav a:hover {
+    color: var(--accent);
 }
 
 .theme-toggle {
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-border);
     background: var(--surface-alt);
     color: var(--text);
-    padding: 8px 12px;
+
+    padding: 8px 13px;
     border-radius: 20px;
+
     cursor: pointer;
+    font-size: 1rem;
+
+    transition: background-color .3s ease,
+                border-color .3s ease;
 }
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+}
+
+
+/* =========================================
+   6. PAGE HEADER
+========================================= */
 
 .page-header {
     padding: 65px 0 35px;
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid var(--gold-border);
 }
 
 .eyebrow {
@@ -90,14 +269,11 @@ nav a {
     letter-spacing: 2px;
 }
 
-h1, h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--primary);
-}
-
-h1 {
+.page-header h1 {
     font-size: clamp(2rem, 5vw, 3rem);
-    margin: 10px 0;
+    line-height: 1.2;
+    margin: 10px 0 15px;
+    letter-spacing: -1px;
 }
 
 .page-header p,
@@ -105,28 +281,57 @@ h1 {
     color: var(--muted);
 }
 
+
+/* =========================================
+   7. INFORMATION CARDS
+========================================= */
+
 .info-section {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--gold-border);
     border-radius: 16px;
+
     padding: 28px;
     margin-bottom: 25px;
+
+    box-shadow: var(--shadow);
+
+    transition: background-color .3s ease,
+                border-color .3s ease;
 }
 
 .info-section h2 {
-    font-size: 1.55rem;
+    font-size: 1.65rem;
     margin-bottom: 15px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--gold-border);
 }
+
+
+/* =========================================
+   8. ACTIVITY INFORMATION GRID
+========================================= */
 
 .info-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+}
+
+.info-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+
+    transition: background-color .3s ease;
 }
 
 .info-item span {
     display: block;
     color: var(--accent);
+
     font-size: .75rem;
     font-weight: 700;
     letter-spacing: 1px;
@@ -135,45 +340,106 @@ h1 {
 
 .info-item p {
     margin-top: 4px;
+    font-size: .95rem;
+    color: var(--text);
 }
+
+
+/* =========================================
+   9. ACTIVITY GALLERY
+========================================= */
 
 .gallery {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
     margin-top: 20px;
 }
 
 .gallery img {
+    display: block;
     width: 100%;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 10px;
+    height: auto;
+
+    object-fit: contain;
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+
     background: var(--surface-alt);
-    transition: transform 0.3s ease;
+
+    transition: transform .3s ease;
 }
 
 .gallery img:hover {
     transform: scale(1.02);
 }
 
+
+/* =========================================
+   10. BACK BUTTON
+========================================= */
+
 .back-link {
     display: inline-block;
     margin: 10px 0 50px;
-    color: var(--primary);
-    font-weight: 700;
-    text-decoration: none;
+
+    background: var(--button-bg);
+    color: var(--button-text);
+
+    padding: 11px 20px;
+    border: 1px solid var(--gold-border);
+    border-radius: 8px;
+
+    font-size: .9rem;
+    font-weight: 600;
+
+    transition: background-color .3s ease,
+                color .3s ease,
+                transform .3s ease;
 }
+
+.back-link:hover {
+    background: var(--accent);
+    color: #151a23;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
 
 footer {
     text-align: center;
     padding: 25px;
-    border-top: 1px solid var(--border);
+
+    border-top: 1px solid var(--gold-border);
+    background: var(--bg);
     color: var(--muted);
+
     font-size: .85rem;
 }
 
+
+/* =========================================
+   12. MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 600px) {
+
+    body::before {
+        inset: 6px;
+        border-radius: 8px;
+    }
+
+    .page-header {
+        padding: 40px 0 25px;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+    }
+
     .info-list,
     .gallery {
         grid-template-columns: 1fr;
@@ -183,25 +449,74 @@ footer {
         padding: 20px;
     }
 
-    .gallery img {
-        height: 230px;
+    .info-section h2 {
+        font-size: 1.4rem;
+    }
+
+    nav a {
+        font-size: .85rem;
+    }
+
+    .back-link {
+        font-size: .85rem;
     }
 }
+
+
+/* =========================================
+   13. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::after {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .gallery img,
+    .back-link {
+        transition: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
 <nav>
     <div class="container">
-        <a href="clubs.html">← Clubs & Student Involvement</a>
-        <button class="theme-toggle" onclick="toggleTheme()">☾</button>
+
+        <a href="clubs.html">
+            ← Clubs & Student Involvement
+        </a>
+
+        <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode">
+            ☾
+        </button>
+
     </div>
 </nav>
 
+
 <main class="container">
 
+    <!-- PAGE HEADER -->
+
     <header class="page-header">
+
         <span class="eyebrow">KELAB MADANI</span>
 
         <h1>Meeting with AKM Johor</h1>
@@ -212,13 +527,18 @@ footer {
             A meeting focused on student involvement,
             leadership and future collaborations.
         </p>
+
     </header>
 
+
     <!-- ACTIVITY INFORMATION -->
+
     <section class="info-section">
+
         <h2>Activity Information</h2>
 
         <div class="info-list">
+
             <div class="info-item">
                 <span>Programme / Activity</span>
                 <p>Meeting with Akademi Kenegaraan Malaysia (AKM) Johor</p>
@@ -238,11 +558,16 @@ footer {
                 <span>Participation</span>
                 <p>EXCO Protokol (Protocol Executive)</p>
             </div>
+
         </div>
+
     </section>
 
+
     <!-- ABOUT THE ACTIVITY -->
+
     <section class="info-section">
+
         <h2>About the Activity</h2>
 
         <p class="section-intro">
@@ -263,10 +588,14 @@ footer {
             develop their abilities and make the most of their
             involvement in the club.
         </p>
+
     </section>
 
+
     <!-- MY INVOLVEMENT -->
+
     <section class="info-section">
+
         <h2>My Involvement</h2>
 
         <p class="section-intro">
@@ -279,10 +608,14 @@ footer {
             external organisations and explore opportunities for
             future collaboration.
         </p>
+
     </section>
 
+
     <!-- ACTIVITY GALLERY -->
+
     <section class="info-section">
+
         <h2>Activity Gallery</h2>
 
         <p class="section-intro">
@@ -290,16 +623,26 @@ footer {
         </p>
 
         <div class="gallery">
-            <img src="akm-photo2.jpg.jpeg"
-                 alt="Meeting with AKM Johor - Photo 1">
 
-            <img src="akm-photo3.jpg.jpeg"
-                 alt="Meeting with AKM Johor - Photo 2">
+            <img
+                src="akm-photo2.jpg.jpeg"
+                alt="Meeting with AKM Johor - Photo 1"
+            >
+
+            <img
+                src="akm-photo3.jpg.jpeg"
+                alt="Meeting with AKM Johor - Photo 2"
+            >
+
         </div>
+
     </section>
 
+
     <!-- REFLECTION -->
+
     <section class="info-section">
+
         <h2>What I Learned</h2>
 
         <p class="section-intro">
@@ -324,10 +667,14 @@ footer {
             potential future collaborations and more opportunities
             for student involvement.
         </p>
+
     </section>
 
+
     <!-- CLUB MOTTO -->
+
     <section class="info-section">
+
         <h2>Club Values</h2>
 
         <p class="section-intro">
@@ -335,7 +682,9 @@ footer {
             <br>
             Knowledgeable, Well-Mannered and Competitive.
         </p>
+
     </section>
+
 
     <a href="clubs.html" class="back-link">
         ← Back to Clubs & Student Involvement
@@ -343,26 +692,45 @@ footer {
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
     © 2026 Academic Portfolio
 </footer>
 
+
+<!-- =========================================
+     DARK MODE SCRIPT
+========================================= -->
+
 <script>
+
 function toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute("data-theme");
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
 
     if (currentTheme === "dark") {
-        document.documentElement.removeAttribute("data-theme");
+
+        document.documentElement.setAttribute(
+            "data-theme", "light"
+        );
+
         localStorage.setItem("portfolio-theme", "light");
+
     } else {
-        document.documentElement.setAttribute("data-theme", "dark");
+
+        document.documentElement.setAttribute(
+            "data-theme", "dark"
+        );
+
         localStorage.setItem("portfolio-theme", "dark");
+
     }
+
 }
 
-if (localStorage.getItem("portfolio-theme") === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-}
 </script>
 
 </body>
