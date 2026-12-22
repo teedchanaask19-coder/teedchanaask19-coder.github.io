@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,7 +113,7 @@ section {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 }
 
 .logo {
@@ -122,6 +121,7 @@ section {
     font-size: 1.3rem;
     font-weight: 700;
     color: var(--primary);
+    flex-shrink: 0;
 }
 
 .logo span {
@@ -131,7 +131,7 @@ section {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: clamp(10px, 1.4vw, 20px);
     list-style: none;
 }
 
@@ -140,6 +140,7 @@ section {
     font-size: .85rem;
     font-weight: 600;
     transition: color .2s;
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -150,6 +151,7 @@ section {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
 }
 
 .theme-btn, .menu-btn {
@@ -635,11 +637,11 @@ footer {
 
 /* RESPONSIVE */
 
-@media(max-width: 850px) {
+@media(max-width: 1050px) {
     .nav-links {
         display: none;
         position: absolute;
-        top: 76px;
+        top: 100%;
         left: 0;
         width: 100%;
         background: var(--surface);
@@ -657,7 +659,9 @@ footer {
     .menu-btn {
         display: block;
     }
+}
 
+@media(max-width: 850px) {
     .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
@@ -739,23 +743,33 @@ footer {
             <li><a href="#education">Education</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#talks">Industry Talks</a></li>
+
+            <!-- NEW NAVIGATION LINK -->
+            <li><a href="#credentials">Credentials & Learning</a></li>
+
             <li><a href="#contact">Contact</a></li>
         </ul>
 
         <div class="nav-actions">
-    <div class="theme-switch-wrapper">
-        <span>Dark Mode</span>
-        <label class="switch">
-            <input type="checkbox" id="theme-toggle">
-            <span class="slider"></span>
-        </label>
-    </div>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
-        ☰
-    </button>
-</div>
-  
+            <div class="theme-switch-wrapper">
+                <span>Dark Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <button class="menu-btn"
+                    id="menuBtn"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
 </nav>
 
 <main>
@@ -765,7 +779,9 @@ footer {
     <div class="container hero-grid">
 
         <div class="fade-in">
-            <div class="hero-label">ACADEMIC E-PORTFOLIO · 2026</div>
+            <div class="hero-label">
+                ACADEMIC E-PORTFOLIO · 2026
+            </div>
 
             <h1>
                 Hello, I'm<br>
@@ -791,15 +807,17 @@ footer {
         </div>
 
         <div class="hero-visual fade-in">
-    <div class="profile-frame">
-        <img
-            src="profile.jpg"
-            alt="Portrait of Teedchanaa Sugumaran"
-            class="profile-photo"
-        >
-        <div class="profile-caption">TEEDCHANAA SUGUMARAN</div>
-    </div>
-</div>
+            <div class="profile-frame">
+                <img
+                    src="profile.jpg"
+                    alt="Portrait of Teedchanaa Sugumaran"
+                    class="profile-photo"
+                >
+                <div class="profile-caption">
+                    TEEDCHANAA SUGUMARAN
+                </div>
+            </div>
+        </div>
 
     </div>
 </section>
@@ -860,7 +878,7 @@ footer {
 
                     <div class="info-item">
                         <strong>Programme</strong>
-                        <span>Banchelor in Computer Science (Data Engineering) with Honours</span>
+                        <span>Bachelor in Computer Science (Data Engineering) with Honours</span>
                     </div>
 
                     <div class="info-item">
@@ -965,7 +983,7 @@ footer {
     </div>
 </section>
 
-    <!-- PORTFOLIO -->
+<!-- PORTFOLIO -->
 <section class="section" id="portfolio">
     <div class="container">
 
@@ -980,109 +998,108 @@ footer {
 
         <div class="portfolio-grid">
 
-    <!-- PROJECT 1 -->
-    <article class="project-card">
-        <div class="project-top">
-            <span class="project-number">01</span>
-            <span class="project-category">UI / UX DESIGN</span>
+            <!-- PROJECT 1 -->
+            <article class="project-card">
+                <div class="project-top">
+                    <span class="project-number">01</span>
+                    <span class="project-category">UI / UX DESIGN</span>
+                </div>
+
+                <div class="project-body">
+                    <span class="status">● In Development</span>
+                    <h3>Design Thinking & Figma</h3>
+
+                    <p>
+                        Exploring the design thinking process and
+                        user-centred design principles through interface
+                        planning and prototyping using Figma.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Design Thinking</span>
+                        <span>Figma</span>
+                        <span>UI / UX</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="project-card">
+                <div class="project-top">
+                    <span class="project-number">02</span>
+                    <span class="project-category">DATA ENGINEERING</span>
+                </div>
+
+                <div class="project-body">
+                    <span class="status">● To Be Updated</span>
+                    <h3>Data Engineering Lifecycle</h3>
+
+                    <p>
+                        This section is reserved for my data engineering
+                        video work, including relevant concepts,
+                        explanations and learning reflections.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Data Engineering</span>
+                        <span>Learning</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article class="project-card">
+                <div class="project-top">
+                    <span class="project-number">03</span>
+                    <span class="project-category">DATA MANAGEMENT</span>
+                </div>
+
+                <div class="project-body">
+                    <span class="status">● To Be Updated</span>
+                    <h3>Data Acquisition Work</h3>
+
+                    <p>
+                        A dedicated space for documenting data acquisition
+                        coursework, methods, activities and the knowledge
+                        gained throughout the learning process.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Data Acquisition</span>
+                        <span>Coursework</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 4 -->
+            <article class="project-card">
+                <div class="project-top">
+                    <span class="project-number">04</span>
+                    <span class="project-category">PRESENTATION</span>
+                </div>
+
+                <div class="project-body">
+                    <span class="status">● To Be Updated</span>
+                    <h3>Presentations & Activities</h3>
+
+                    <p>
+                        A space to showcase academic presentations,
+                        collaborative activities and other learning
+                        experiences throughout the course.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Communication</span>
+                        <span>Teamwork</span>
+                        <span>Presentation</span>
+                    </div>
+                </div>
+            </article>
+
         </div>
 
-        <div class="project-body">
-            <span class="status">● In Development</span>
-            <h3>Design Thinking & Figma</h3>
-
-            <p>
-                Exploring the design thinking process and
-                user-centred design principles through interface
-                planning and prototyping using Figma.
-            </p>
-
-            <div class="project-tags">
-                <span>Design Thinking</span>
-                <span>Figma</span>
-                <span>UI / UX</span>
-            </div>
-        </div>
-    </article>
-
-    <!-- PROJECT 2 -->
-    <article class="project-card">
-        <div class="project-top">
-            <span class="project-number">02</span>
-            <span class="project-category">DATA ENGINEERING</span>
-        </div>
-
-        <div class="project-body">
-            <span class="status">● To Be Updated</span>
-            <h3>Data Engineering Lifecycle</h3>
-
-            <p>
-                This section is reserved for my data engineering
-                video work, including relevant concepts,
-                explanations and learning reflections.
-            </p>
-
-            <div class="project-tags">
-                <span>Data Engineering</span>
-                <span>Learning</span>
-            </div>
-        </div>
-    </article>
-
-    <!-- PROJECT 3 -->
-    <article class="project-card">
-        <div class="project-top">
-            <span class="project-number">03</span>
-            <span class="project-category">DATA MANAGEMENT</span>
-        </div>
-
-        <div class="project-body">
-            <span class="status">● To Be Updated</span>
-            <h3>Data Acquisition Work</h3>
-
-            <p>
-                A dedicated space for documenting data acquisition
-                coursework, methods, activities and the knowledge
-                gained throughout the learning process.
-            </p>
-
-            <div class="project-tags">
-                <span>Data Acquisition</span>
-                <span>Coursework</span>
-            </div>
-        </div>
-    </article>
-
-    <!-- PROJECT 4 -->
-    <article class="project-card">
-        <div class="project-top">
-            <span class="project-number">04</span>
-            <span class="project-category">PRESENTATION</span>
-        </div>
-
-        <div class="project-body">
-            <span class="status">● To Be Updated</span>
-            <h3>Presentations & Activities</h3>
-
-            <p>
-                A space to showcase academic presentations,
-                collaborative activities and other learning
-                experiences throughout the course.
-            </p>
-
-            <div class="project-tags">
-                <span>Communication</span>
-                <span>Teamwork</span>
-                <span>Presentation</span>
-            </div>
-        </div>
-    </article>
-
-</div>
-        </div> <!-- End portfolio grid -->
-
-    </div> <!-- End container -->
-</section> <!-- End portfolio section -->
+    </div>
+</section>
 
 <!-- INDUSTRY TALKS -->
 <section class="section" id="talks" style="background:var(--surface-alt);">
@@ -1108,7 +1125,9 @@ footer {
 
                 <div class="talk-content">
 
-                    <span class="project-category">INDUSTRY TALK 01</span>
+                    <span class="project-category">
+                        INDUSTRY TALK 01
+                    </span>
 
                     <h3>Creative Thinking & Innovation</h3>
 
@@ -1133,7 +1152,9 @@ footer {
 
                 <div class="talk-content">
 
-                    <span class="project-category">INDUSTRY TALK 02</span>
+                    <span class="project-category">
+                        INDUSTRY TALK 02
+                    </span>
 
                     <h3>ORTECH Analytics Engineering Case Study</h3>
 
@@ -1232,9 +1253,7 @@ footer {
         </div>
 
     </div>
-
 </section>
-
 
 <!-- CONTACT -->
 <section class="section" id="contact">
@@ -1269,7 +1288,6 @@ footer {
         </div>
 
     </div>
-
 </section>
 
 </main>
