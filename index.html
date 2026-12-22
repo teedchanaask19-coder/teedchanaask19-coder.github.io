@@ -252,15 +252,40 @@ section {
     gap: 12px;
 }
 
+/* UTM LOGO + FACULTY OF COMPUTING */
+
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
     color: var(--primary);
     flex-shrink: 0;
 }
 
-.logo span {
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-text strong {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.logo-text span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: 1px;
     color: var(--accent);
 }
 
@@ -1150,8 +1175,15 @@ main::after {
 <nav class="navbar">
     <div class="container nav-inner">
 
+        <!-- UTM LOGO + FACULTY OF COMPUTING -->
         <a href="#home" class="logo">
-            T<span>.</span>S
+            <img src="UTM-LOGO.webp.png"
+                 alt="Universiti Teknologi Malaysia Logo">
+
+            <div class="logo-text">
+                <strong>FC</strong>
+                <span>FACULTY OF COMPUTING</span>
+            </div>
         </a>
 
         <ul class="nav-links" id="navLinks">
