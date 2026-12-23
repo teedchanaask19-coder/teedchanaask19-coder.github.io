@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -207,7 +208,7 @@ h2 {
     color: var(--muted);
 }
 
-/* VIDEO CARD */
+/* CASE STUDY CARDS */
 
 .video-card {
     background: var(--surface);
@@ -215,6 +216,11 @@ h2 {
     border-radius: 16px;
     padding: clamp(18px, 3vw, 30px);
     box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.video-card:last-child {
+    margin-bottom: 0;
 }
 
 .video-label {
@@ -225,6 +231,26 @@ h2 {
     letter-spacing: 2px;
     margin-bottom: 8px;
 }
+
+/* PDF PRESENTATION */
+
+.pdf-frame {
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+.pdf-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* VIDEO CARD */
 
 .video-frame {
     position: relative;
@@ -244,6 +270,15 @@ h2 {
     border: 0;
 }
 
+/* PRESENTATION AND VIDEO BUTTONS */
+
+.resource-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
 .youtube-btn {
     display: inline-flex;
     align-items: center;
@@ -254,7 +289,6 @@ h2 {
     border-radius: 8px;
     font-size: .88rem;
     font-weight: 700;
-    margin-top: 5px;
     transition: transform .2s;
 }
 
@@ -264,6 +298,16 @@ h2 {
 
 .youtube-btn:hover {
     transform: translateY(-3px);
+}
+
+.outline-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--gold-border);
+}
+
+[data-theme="dark"] .outline-btn {
+    color: var(--primary);
 }
 
 /* FOOTER */
@@ -293,6 +337,10 @@ footer {
     .logo img {
         width: 38px;
         height: 38px;
+    }
+
+    .pdf-frame {
+        height: 280px;
     }
 }
 
@@ -352,15 +400,49 @@ footer {
         </p>
     </header>
 
-    <!-- VIDEO 01 -->
+    <!-- CASE STUDY 01 -->
     <section class="video-card">
 
-        <span class="video-label">VIDEO 01</span>
+        <span class="video-label">CASE STUDY 01</span>
 
-        <h2>Case Study on UTM e-learning</h2>
+        <h2>Distributed Design vs Monolithic Design</h2>
 
         <p>
-            A video case study exploring UTM e-learning.
+            A case study comparing distributed and monolithic
+            design approaches, presented through our group
+            presentation slides.
+        </p>
+
+        <div class="pdf-frame">
+            <iframe
+                src="slides/SLIDE%20CASE%20STUDY%20S01-G09.pdf"
+                title="Distributed Design vs Monolithic Design Presentation"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="resource-actions">
+            <a
+                href="slides/SLIDE%20CASE%20STUDY%20S01-G09.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="youtube-btn">
+                View Full Presentation →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- CASE STUDY 02 -->
+    <section class="video-card">
+
+        <span class="video-label">CASE STUDY 02</span>
+
+        <h2>UTM e-Learning</h2>
+
+        <p>
+            A video case study exploring UTM e-learning
+            and its application in data engineering.
         </p>
 
         <div class="video-frame">
@@ -374,16 +456,27 @@ footer {
             </iframe>
         </div>
 
-       <a
-    href="https://youtu.be/tLJyQ8WyYx4?si=gUyCe9jJNA6jI-5m"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="youtube-btn">
-    Watch on YouTube →
-</a>
-</section>
+        <div class="resource-actions">
 
-    <!-- Add Video 02 here later when ready -->
+            <a
+                href="https://youtu.be/tLJyQ8WyYx4?si=gUyCe9jJNA6jI-5m"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="youtube-btn">
+                Watch on YouTube →
+            </a>
+
+            <a
+                href="https://canva.link/bxfhwcnunqfp3db"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="youtube-btn outline-btn">
+                View Canva Presentation →
+            </a>
+
+        </div>
+
+    </section>
 
 </main>
 
